@@ -1,0 +1,423 @@
+/* ==========================================================================
+   INOVA - STUDENT PORTAL CSS
+   Área do Aluno, Enquetes, Ouvidoria, Aniversário, Carteirinha Digital
+   ========================================================================== */
+
+.student-portal-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 992px) {
+  .student-portal-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Student Sidebar Profile Card */
+.student-profile-card {
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.student-profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(58, 134, 255, 0.2));
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.student-avatar-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 1.5rem auto 1rem auto;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.student-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold-400);
+}
+
+.student-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.student-ra-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-glass);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.student-nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: none;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.student-nav-item button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.student-nav-item button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.student-nav-item.active button {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-300);
+  border-color: var(--border-gold-subtle);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Birthday Celebration Card */
+.birthday-banner {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(18, 32, 68, 0.9) 60%, rgba(58, 134, 255, 0.2) 100%);
+  border: 1px solid var(--gold-400);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 0 30px var(--gold-glow);
+  position: relative;
+  overflow: hidden;
+  animation: pulseGold 4s infinite ease-in-out;
+}
+
+.birthday-banner::after {
+  content: '🎉';
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.birthday-content h3 {
+  font-size: 1.45rem;
+  color: var(--gold-300);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.birthday-content p {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  max-width: 600px;
+}
+
+/* Polls / Enquetes Grid */
+.polls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 576px) {
+  .polls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.poll-card {
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-smooth);
+}
+
+.poll-card:hover {
+  border-color: var(--border-gold-subtle);
+  transform: translateY(-2px);
+}
+
+.poll-header {
+  margin-bottom: 1.25rem;
+}
+
+.poll-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.poll-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.poll-option-btn {
+  background: rgba(8, 15, 33, 0.7);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poll-option-btn:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--border-gold-subtle);
+  transform: translateX(4px);
+}
+
+.poll-option-btn.selected {
+  border-color: var(--gold-400);
+  background: rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+.poll-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.2);
+  z-index: 0;
+  transition: width 0.8s var(--transition-smooth);
+}
+
+.poll-option-text {
+  position: relative;
+  z-index: 1;
+}
+
+.poll-option-pct {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  color: var(--gold-400);
+  font-size: 0.88rem;
+}
+
+/* Ouvidoria / Ticket Cards */
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ticket-item {
+  background: var(--bg-surface-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.6rem;
+  transition: all var(--transition-smooth);
+}
+
+.ticket-item:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.ticket-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.ticket-date {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.ticket-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.ticket-response-box {
+  background: rgba(18, 32, 68, 0.85);
+  border-left: 3px solid var(--gold-400);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1rem 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.ticket-response-box h5 {
+  font-size: 0.85rem;
+  color: var(--gold-400);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ticket-response-box p {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+/* Digital Student ID Card */
+.virtual-id-card {
+  max-width: 440px;
+  margin: 1.5rem auto;
+  background: linear-gradient(145deg, #0b1530 0%, #070d1e 60%, #15254d 100%);
+  border: 2px solid var(--gold-500);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-gold), var(--shadow-lg);
+}
+
+.virtual-id-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.id-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.id-card-brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--gold-300);
+  letter-spacing: 0.1em;
+}
+
+.id-card-body {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.id-card-photo {
+  width: 80px;
+  height: 95px;
+  border-radius: var(--radius-md);
+  background: var(--bg-navy-900);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--gold-400);
+}
+
+.id-card-info h4 {
+  font-size: 1.15rem;
+  margin-bottom: 0.2rem;
+}
+
+.id-card-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.id-card-qr {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qr-placeholder {
+  width: 54px;
+  height: 54px;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

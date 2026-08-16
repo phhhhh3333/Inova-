@@ -1,0 +1,70 @@
+{
+  "name": "INOVA - Portal Oficial do Grêmio Estudantil",
+  "short_name": "INOVA Grêmio",
+  "description": "Portal Oficial do Grêmio Estudantil INOVA. Conectando alunos, projetos, jornal escolar, eventos e democracia estudantil.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040812",
+  "theme_color": "#070d1d",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["education", "social", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Área do Aluno",
+      "short_name": "Aluno",
+      "description": "Acesse suas enquetes, ouvidoria e carteirinha estudantil",
+      "url": "./index.html#aluno",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Jornal Escolar",
+      "short_name": "Jornal",
+      "description": "Leia as últimas notícias e artigos da escola",
+      "url": "./index.html#jornal",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calendário & Eventos",
+      "short_name": "Eventos",
+      "description": "Veja os próximos jogos e eventos escolares",
+      "url": "./index.html#eventos",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ouvidoria Estudantil",
+      "short_name": "Contato",
+      "description": "Envie sugestões e fale com a diretoria do Grêmio",
+      "url": "./index.html#contato",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

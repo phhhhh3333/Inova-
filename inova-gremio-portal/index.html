@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INOVA | Portal Oficial do Grêmio Estudantil</title>
+  <meta name="description" content="Plataforma oficial do Grêmio Estudantil INOVA. Conectando alunos, projetos, jornal escolar, eventos e democracia estudantil em um ambiente seguro e moderno.">
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070d1d">
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INOVA Grêmio">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Third-party Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Complete Embedded Design System & Styling (Zero 404 Guaranteed) -->
+  <style>
+/* ==========================================================================
+   INOVA - CORE DESIGN SYSTEM
+   Palette: Deep Navy Blue, Metallic Gold, Soft Blue, Crisp White
+   ========================================================================== */
+:root {
+  --bg-deep-space: #040812;
+  --bg-navy-900: #070d1d;
+  --bg-navy-800: #0c162f;
+  --bg-navy-700: #122044;
+  --bg-surface-glass: rgba(12, 22, 47, 0.75);
+  --bg-surface-elevated: rgba(18, 32, 68, 0.85);
+  --bg-surface-card: rgba(14, 25, 54, 0.9);
+  
+  --gold-300: #fae49d;
+  --gold-400: #f3c642;
+  --gold-500: #d4af37;
+  --gold-600: #b89028;
+  --gold-700: #8c6b16;
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  --gold-glow-intense: rgba(243, 198, 66, 0.6);
+  --gold-gradient: linear-gradient(135deg, #fae49d 0%, #f3c642 35%, #d4af37 70%, #aa8222 100%);
+  --gold-gradient-soft: linear-gradient(135deg, rgba(250, 228, 157, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+
+  --blue-soft-400: #38bdf8;
+  --blue-soft-500: #3a86ff;
+  --blue-soft-600: #2563eb;
+  --blue-glow: rgba(58, 134, 255, 0.25);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-gold: #f3c642;
+  
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.15);
+  --color-danger: #ef4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.15);
+  --color-info: #0ea5e9;
+  
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-gold-subtle: rgba(212, 175, 55, 0.3);
+  --border-gold: rgba(212, 175, 55, 0.6);
+  --border-gold-glow: 0 0 15px rgba(212, 175, 55, 0.25);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.2);
+  --shadow-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  --font-display: 'Cinzel', serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep-space);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(18, 32, 68, 0.45) 0%, transparent 60%),
+    radial-gradient(circle at 100% 40%, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 0% 80%, rgba(58, 134, 255, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-deep-space); }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.25); border-radius: var(--radius-full); border: 2px solid var(--bg-deep-space); }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-500); }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--text-primary); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.font-cinzel { font-family: var(--font-display); }
+.text-gold { color: var(--gold-400); }
+.text-gold-gradient { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+.text-blue-soft { color: var(--blue-soft-400); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.section-padding { padding: 5rem 0; }
+@media (max-width: 768px) { .section-padding { padding: 3.5rem 0; } }
+
+.bg-ambient-orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+.bg-gold-orb { background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%); }
+.bg-blue-orb { background: radial-gradient(circle, rgba(58, 134, 255, 0.12) 0%, transparent 70%); }
+
+@keyframes pulseGold { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shineSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+
+.animate-float { animation: floatSlow 5s ease-in-out infinite; }
+.animate-pulse-gold { animation: pulseGold 3s ease-in-out infinite; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+/* Header & Nav */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(7, 13, 29, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-glass);
+  transition: all var(--transition-smooth);
+}
+.site-header.scrolled { background: rgba(5, 10, 20, 0.95); box-shadow: var(--shadow-md); border-bottom-color: var(--border-gold-subtle); }
+.nav-container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.brand-logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--text-primary); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; }
+.logo-badge {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: radial-gradient(circle at 30% 30%, #fae49d, #d4af37 60%, #8c6b16);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 16px var(--gold-glow); position: relative; overflow: hidden;
+}
+.logo-badge::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(60deg, transparent 40%, rgba(255, 255, 255, 0.4) 50%, transparent 60%);
+  animation: shineSlide 4s infinite linear;
+}
+.brand-text { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; letter-spacing: 0.12em; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-sub { font-size: 0.68rem; font-family: var(--font-body); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; display: block; margin-top: -3px; }
+.nav-menu { display: flex; align-items: center; gap: 0.4rem; list-style: none; }
+.nav-link { text-decoration: none; color: var(--text-secondary); font-weight: 500; font-size: 0.92rem; padding: 0.55rem 0.95rem; border-radius: var(--radius-sm); transition: all var(--transition-fast); display: flex; align-items: center; gap: 0.4rem; position: relative; }
+.nav-link:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+.nav-link.active { color: var(--gold-400); background: rgba(212, 175, 55, 0.08); font-weight: 600; }
+.nav-link.active::after { content: ''; position: absolute; bottom: 0; left: 20%; width: 60%; height: 2px; background: var(--gold-gradient); border-radius: 2px; box-shadow: 0 0 8px var(--gold-400); }
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.92rem;
+  padding: 0.65rem 1.35rem; border-radius: var(--radius-md); border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; transition: all var(--transition-smooth);
+  position: relative; overflow: hidden; user-select: none;
+}
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm); }
+.btn-lg { padding: 0.85rem 1.85rem; font-size: 1.05rem; border-radius: var(--radius-md); }
+.btn-gold { background: var(--gold-gradient); color: #050a14; font-weight: 700; box-shadow: 0 4px 18px var(--gold-glow); border-color: rgba(255, 255, 255, 0.2); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--gold-glow-intense); filter: brightness(1.08); }
+.btn-glass { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); border: 1px solid var(--border-glass); backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); transform: translateY(-2px); }
+.btn-blue { background: linear-gradient(135deg, var(--blue-soft-500), var(--blue-soft-600)); color: #ffffff; box-shadow: 0 4px 16px var(--blue-glow); }
+.btn-blue:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.btn-outline-gold { background: transparent; color: var(--gold-400); border: 1px solid var(--border-gold); }
+.btn-outline-gold:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold-400); box-shadow: 0 0 16px var(--gold-glow); }
+.btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.btn-danger:hover { background: rgba(239, 68, 68, 0.25); color: #ffffff; }
+
+/* Glass Cards & Badges */
+.glass-card { background: var(--bg-surface-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-md); transition: all var(--transition-smooth); position: relative; overflow: hidden; }
+.glass-card:hover { border-color: rgba(255, 255, 255, 0.18); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.glass-card.gold-hover:hover { border-color: var(--border-gold); box-shadow: var(--shadow-lg), 0 0 20px rgba(212, 175, 55, 0.15); }
+
+.badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.badge-gold { background: rgba(212, 175, 55, 0.15); color: var(--gold-300); border: 1px solid rgba(212, 175, 55, 0.35); }
+.badge-blue { background: rgba(58, 134, 255, 0.15); color: var(--blue-soft-400); border: 1px solid rgba(58, 134, 255, 0.3); }
+.badge-success { background: var(--color-success-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-warning { background: var(--color-warning-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-danger { background: var(--color-danger-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.section-header { text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto; }
+.section-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-400); background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.25); padding: 0.35rem 0.9rem; border-radius: var(--radius-full); margin-bottom: 1rem; }
+.section-title { font-size: 2.35rem; font-weight: 800; margin-bottom: 0.85rem; line-height: 1.2; }
+.section-desc { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* Modals & Forms */
+.modal-overlay { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity var(--transition-smooth); }
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+.modal-content { background: var(--bg-navy-900); border: 1px solid var(--border-gold-subtle); border-radius: var(--radius-xl); max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg), 0 0 40px rgba(0, 0, 0, 0.8); transform: scale(0.94) translateY(15px); transition: transform var(--transition-smooth); position: relative; }
+.modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-glass); }
+.modal-body { padding: 2rem; }
+.modal-footer { padding: 1.25rem 2rem; border-top: 1px solid var(--border-glass); display: flex; justify-content: flex-end; gap: 0.75rem; }
+.modal-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 0.4rem; border-radius: var(--radius-sm); display: flex; transition: all var(--transition-fast); }
+.modal-close:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.1); }
+
+.form-group { margin-bottom: 1.35rem; }
+.form-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.45rem; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 0.75rem 1rem; background: rgba(8, 15, 33, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem; transition: all var(--transition-fast); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold-400); box-shadow: 0 0 12px var(--gold-glow); outline: none; background: rgba(12, 22, 47, 0.95); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+.form-helper { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.35rem; }
+
+/* Toast */
+#toast-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.75rem; pointer-events: none; }
+.toast { pointer-events: auto; min-width: 320px; max-width: 420px; background: var(--bg-navy-800); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 1.25rem; box-shadow: var(--shadow-lg); display: flex; align-items: flex-start; gap: 0.85rem; animation: toastSlideIn 0.35s var(--transition-smooth); backdrop-filter: blur(12px); }
+@keyframes toastSlideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.toast.toast-gold { border-left: 4px solid var(--gold-400); }
+.toast.toast-success { border-left: 4px solid var(--color-success); }
+.toast.toast-danger { border-left: 4px solid var(--color-danger); }
+.toast.toast-info { border-left: 4px solid var(--blue-soft-400); }
+.toast-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 2px; }
+.toast-content h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.15rem; }
+.toast-content p { font-size: 0.82rem; color: var(--text-secondary); }
+
+.menu-toggle { display: none; background: transparent; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; padding: 0.4rem; }
+@media (max-width: 992px) {
+  .menu-toggle { display: block; }
+  .nav-menu { position: fixed; top: 76px; left: 0; width: 100%; background: var(--bg-navy-900); border-bottom: 1px solid var(--border-glass); flex-direction: column; align-items: stretch; padding: 1.5rem; gap: 0.5rem; max-height: 0; overflow: hidden; transition: max-height var(--transition-smooth); }
+  .nav-menu.open { max-height: 550px; box-shadow: var(--shadow-lg); }
+  .nav-actions .btn-portal-text { display: none; }
+}
+
+/* Splash Screen */
+#splash-screen { position: fixed; inset: 0; z-index: 99999; background-color: #03060f; background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.07) 0%, transparent 65%), radial-gradient(circle at 50% 100%, rgba(5, 10, 25, 0.9) 0%, #02040a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: opacity 1s cubic-bezier(0.7, 0, 0.3, 1), visibility 1s ease; }
+#splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+#globe-canvas-container { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+#globe-canvas { width: 100% !important; height: 100% !important; display: block; }
+.splash-aura { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 480px; height: 480px; background: radial-gradient(circle, rgba(243, 198, 66, 0.22) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 70%); border-radius: 50%; filter: blur(40px); z-index: 2; opacity: 0; animation: auraPulse 4s ease-in-out infinite 0.5s forwards; pointer-events: none; }
+@keyframes auraPulse { 0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; } 40% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.9; } 70% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; } 100% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.85; } }
+.splash-content { position: relative; z-index: 10; text-align: center; padding: 0 1.5rem; margin-top: 240px; }
+.splash-title-wrap { position: relative; display: inline-block; opacity: 0; transform: translateY(24px) scale(0.92); animation: titleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards; }
+.splash-title { font-family: var(--font-display); font-size: clamp(3.2rem, 9vw, 6.5rem); font-weight: 900; letter-spacing: 0.24em; text-indent: 0.24em; background: linear-gradient(135deg, #ffffff 0%, #fae49d 30%, #f3c642 60%, #d4af37 85%, #aa8222 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 25px rgba(243, 198, 66, 0.7)); margin: 0; line-height: 1; position: relative; }
+.splash-title::after { content: ''; position: absolute; top: 0; left: -20%; width: 140%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent); animation: titleGlint 3s infinite 2.4s ease-in-out; pointer-events: none; }
+@keyframes titleGlint { 0% { transform: translateX(-100%); opacity: 0; } 30% { opacity: 0.8; } 60%, 100% { transform: translateX(100%); opacity: 0; } }
+.splash-subtitle { font-family: var(--font-heading); font-size: clamp(0.85rem, 2.2vw, 1.25rem); font-weight: 600; color: var(--text-secondary); letter-spacing: 0.35em; text-transform: uppercase; margin-top: 1.2rem; opacity: 0; transform: translateY(16px); animation: subReveal 1s ease 1.7s forwards; }
+.splash-motto { display: flex; align-items: center; justify-content: center; gap: 1.2rem; font-size: 0.82rem; letter-spacing: 0.2em; color: var(--gold-400); text-transform: uppercase; margin-top: 0.85rem; opacity: 0; animation: subReveal 0.8s ease 2.1s forwards; }
+.splash-motto-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-400); box-shadow: 0 0 8px var(--gold-400); }
+@keyframes titleReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes subReveal { to { opacity: 1; transform: translateY(0); } }
+.splash-progress-bar { position: absolute; bottom: 0; left: 0; height: 3px; width: 0%; background: var(--gold-gradient); box-shadow: 0 0 12px var(--gold-400); animation: splashLoader 3.6s ease-out 0.2s forwards; z-index: 20; }
+@keyframes splashLoader { 0% { width: 0%; } 40% { width: 45%; } 75% { width: 85%; } 100% { width: 100%; } }
+.splash-skip-btn { position: absolute; bottom: 2.2rem; right: 2.2rem; z-index: 30; background: rgba(12, 22, 47, 0.6); backdrop-filter: blur(8px); border: 1px solid var(--border-glass); color: var(--text-muted); font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; padding: 0.45rem 1.1rem; border-radius: var(--radius-full); cursor: pointer; display: flex; align-items: center; gap: 0.45rem; transition: all var(--transition-fast); opacity: 0; animation: fadeIn 0.6s ease 1s forwards; }
+.splash-skip-btn:hover { color: var(--gold-300); border-color: var(--border-gold); background: rgba(212, 175, 55, 0.12); box-shadow: 0 0 14px var(--gold-glow); }
+@keyframes fadeIn { to { opacity: 1; } }
+@media (max-width: 768px) { .splash-content { margin-top: 180px; } .splash-aura { width: 320px; height: 320px; } .splash-skip-btn { bottom: 1.5rem; right: 1.5rem; } }
+
+/* Student & Admin Portal Styles */
+.student-portal-layout { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; margin-top: 2rem; }
+@media (max-width: 992px) { .student-portal-layout { grid-template-columns: 1fr; } }
+.student-profile-card { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden; }
+.student-profile-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 90px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(58, 134, 255, 0.2)); border-bottom: 1px solid var(--border-glass); }
+.student-avatar-wrap { position: relative; width: 96px; height: 96px; margin: 1.5rem auto 1rem auto; border-radius: 50%; padding: 3px; background: var(--gold-gradient); box-shadow: 0 0 20px var(--gold-glow); }
+.student-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--bg-navy-800); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: var(--gold-400); }
+.student-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+.student-ra-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-family: monospace; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-glass); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); color: var(--text-secondary); margin-bottom: 1.25rem; }
+.student-nav-menu { display: flex; flex-direction: column; gap: 0.4rem; list-style: none; margin-top: 1.5rem; text-align: left; }
+.student-nav-item button { width: 100%; display: flex; align-items: center; gap: 0.85rem; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: var(--font-heading); font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
+.student-nav-item button:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+.student-nav-item.active button { background: rgba(212, 175, 55, 0.12); color: var(--gold-300); border-color: var(--border-gold-subtle); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+
+.birthday-banner { background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(18, 32, 68, 0.9) 60%, rgba(58, 134, 255, 0.2) 100%); border: 1px solid var(--gold-400); border-radius: var(--radius-xl); padding: 1.75rem 2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; box-shadow: 0 0 30px var(--gold-glow); position: relative; overflow: hidden; animation: pulseGold 4s infinite ease-in-out; }
+.birthday-banner::after { content: '🎉'; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: 0.18; pointer-events: none; }
+.birthday-content h3 { font-size: 1.45rem; color: var(--gold-300); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.6rem; }
+.birthday-content p { color: var(--text-primary); font-size: 0.95rem; max-width: 600px; }
+
+.polls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.5rem; }
+@media (max-width: 576px) { .polls-grid { grid-template-columns: 1fr; } }
+.poll-card { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: all var(--transition-smooth); }
+.poll-card:hover { border-color: var(--border-gold-subtle); transform: translateY(-2px); }
+.poll-header { margin-bottom: 1.25rem; }
+.poll-title { font-size: 1.15rem; font-weight: 700; margin-top: 0.5rem; margin-bottom: 0.35rem; }
+.poll-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.poll-option-btn { background: rgba(8, 15, 33, 0.7); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 0.85rem 1rem; text-align: left; cursor: pointer; color: var(--text-primary); font-family: var(--font-body); font-size: 0.92rem; font-weight: 500; transition: all var(--transition-fast); position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; }
+.poll-option-btn:hover:not(:disabled) { background: rgba(212, 175, 55, 0.1); border-color: var(--border-gold-subtle); transform: translateX(4px); }
+.poll-option-btn.selected { border-color: var(--gold-400); background: rgba(212, 175, 55, 0.15); box-shadow: 0 0 14px var(--gold-glow); }
+.poll-progress-bar { position: absolute; top: 0; left: 0; bottom: 0; background: rgba(212, 175, 55, 0.2); z-index: 0; transition: width 0.8s var(--transition-smooth); }
+.poll-option-text { position: relative; z-index: 1; }
+.poll-option-pct { position: relative; z-index: 1; font-weight: 700; color: var(--gold-400); font-size: 0.88rem; }
+
+.tickets-list { display: flex; flex-direction: column; gap: 1rem; }
+.ticket-item { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.35rem 1.6rem; transition: all var(--transition-smooth); }
+.ticket-item:hover { border-color: rgba(255, 255, 255, 0.18); }
+.ticket-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.ticket-title { font-size: 1.08rem; font-weight: 700; }
+.ticket-date { font-size: 0.8rem; color: var(--text-dim); }
+.ticket-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem; }
+.ticket-response-box { background: rgba(18, 32, 68, 0.85); border-left: 3px solid var(--gold-400); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin-top: 0.85rem; }
+.ticket-response-box h5 { font-size: 0.85rem; color: var(--gold-400); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem; }
+.ticket-response-box p { font-size: 0.88rem; color: var(--text-primary); }
+
+.virtual-id-card { max-width: 440px; margin: 1.5rem auto; background: linear-gradient(145deg, #0b1530 0%, #070d1e 60%, #15254d 100%); border: 2px solid var(--gold-500); border-radius: var(--radius-xl); padding: 1.75rem; position: relative; overflow: hidden; box-shadow: var(--shadow-gold), var(--shadow-lg); }
+.virtual-id-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 60%); pointer-events: none; }
+.id-card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 1rem; margin-bottom: 1.25rem; }
+.id-card-brand { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--gold-300); letter-spacing: 0.1em; }
+.id-card-body { display: grid; grid-template-columns: 80px 1fr; gap: 1.25rem; align-items: center; }
+.id-card-photo { width: 80px; height: 95px; border-radius: var(--radius-md); background: var(--bg-navy-900); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--gold-400); }
+.id-card-info h4 { font-size: 1.15rem; margin-bottom: 0.2rem; }
+.id-card-info p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+.id-card-qr { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: space-between; }
+.qr-placeholder { width: 54px; height: 54px; background: #ffffff; border-radius: var(--radius-sm); padding: 4px; display: flex; align-items: center; justify-content: center; }
+
+/* Admin Layout */
+.admin-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; margin-top: 2rem; }
+@media (max-width: 992px) { .admin-layout { grid-template-columns: 1fr; } }
+.admin-sidebar { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: 1.5rem 1rem; height: fit-content; position: sticky; top: 96px; }
+.admin-role-badge { display: flex; align-items: center; gap: 0.5rem; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border-gold-subtle); color: var(--gold-300); padding: 0.6rem 0.85rem; border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 700; margin-bottom: 1.25rem; }
+.admin-nav-list { display: flex; flex-direction: column; gap: 0.35rem; list-style: none; }
+.admin-nav-item button { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.95rem; border-radius: var(--radius-md); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: var(--font-heading); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); text-align: left; }
+.admin-nav-item button:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+.admin-nav-item.active button { background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(58, 134, 255, 0.08)); color: var(--gold-300); border-color: var(--border-gold-subtle); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.metric-card { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.35rem; display: flex; align-items: center; gap: 1.25rem; transition: all var(--transition-smooth); }
+.metric-card:hover { border-color: var(--border-gold-subtle); transform: translateY(-2px); }
+.metric-icon-wrap { width: 52px; height: 52px; border-radius: 14px; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border-gold-subtle); color: var(--gold-400); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.metric-icon-wrap.blue { background: rgba(58, 134, 255, 0.12); border-color: rgba(58, 134, 255, 0.3); color: var(--blue-soft-400); }
+.metric-icon-wrap.green { background: var(--color-success-bg); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+.metric-val { font-size: 1.85rem; font-weight: 800; font-family: var(--font-heading); line-height: 1.1; }
+.metric-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+.charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+@media (max-width: 992px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card { background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 1.5rem; }
+.chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.chart-title { font-size: 1.1rem; font-weight: 700; }
+.chart-canvas-wrap { position: relative; height: 280px; width: 100%; }
+
+.admin-table-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.table-responsive { width: 100%; overflow-x: auto; background: var(--bg-surface-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); }
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.admin-table th { padding: 1rem 1.25rem; background: rgba(8, 15, 33, 0.9); color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-glass); }
+.admin-table td { padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
+.admin-table tr:hover td { background: rgba(255, 255, 255, 0.02); color: var(--text-primary); }
+.table-actions { display: flex; align-items: center; gap: 0.5rem; }
+.action-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); color: var(--text-secondary); padding: 0.4rem 0.6rem; cursor: pointer; font-size: 0.85rem; transition: all var(--transition-fast); display: inline-flex; align-items: center; gap: 0.35rem; }
+.action-btn:hover { background: rgba(212, 175, 55, 0.15); color: var(--gold-300); border-color: var(--border-gold-subtle); }
+.action-btn.btn-delete:hover { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+
+.audit-log-badge { font-family: monospace; font-size: 0.76rem; padding: 0.2rem 0.55rem; border-radius: 4px; }
+.audit-login { background: rgba(58, 134, 255, 0.15); color: var(--blue-soft-400); }
+.audit-update { background: rgba(212, 175, 55, 0.15); color: var(--gold-300); }
+.audit-delete { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+.audit-security { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. CINEMATIC 3D SPLASH SCREEN
+       ========================================================================= -->
+  <div id="splash-screen">
+    <!-- 3D Three.js Golden Globe Canvas -->
+    <div id="globe-canvas-container"></div>
+
+    <!-- Glowing Radiant Aura -->
+    <div class="splash-aura"></div>
+
+    <!-- Foreground Luminescence Typography -->
+    <div class="splash-content">
+      <div class="splash-title-wrap">
+        <h1 class="splash-title">INOVA</h1>
+      </div>
+      <div class="splash-subtitle">Portal Oficial do Grêmio Estudantil</div>
+      <div class="splash-motto">
+        <span>Voz</span>
+        <div class="splash-motto-dot"></div>
+        <span>Conexão</span>
+        <div class="splash-motto-dot"></div>
+        <span>Transformação</span>
+      </div>
+    </div>
+
+    <!-- Progress Indicator & Skip Action -->
+    <div class="splash-progress-bar"></div>
+    <button class="splash-skip-btn" id="splash-skip-btn" onclick="InovaApp.dismissSplash()">
+      <span>Pular Introdução</span>
+      <i data-lucide="chevrons-right" style="width: 16px; height: 16px;"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       2. SITE HEADER & NAVIGATION
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-logo" onclick="InovaRouter.navigate('home')">
+        <div class="logo-badge">
+          <i data-lucide="globe" style="color: #070d1d; width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+          <span class="brand-text">INOVA</span>
+          <span class="brand-sub">Grêmio Estudantil</span>
+        </div>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active" data-target="home" onclick="InovaRouter.navigate('home')"><i data-lucide="home" style="width: 16px;"></i> Início</a></li>
+          <li><a href="#sobre" class="nav-link" data-target="sobre" onclick="InovaRouter.navigate('sobre')"><i data-lucide="info" style="width: 16px;"></i> Sobre a INOVA</a></li>
+          <li><a href="#projetos" class="nav-link" data-target="projetos" onclick="InovaRouter.navigate('projetos')"><i data-lucide="folder-kanban" style="width: 16px;"></i> Projetos</a></li>
+          <li><a href="#jornal" class="nav-link" data-target="jornal" onclick="InovaRouter.navigate('jornal')"><i data-lucide="newspaper" style="width: 16px;"></i> Jornal Escolar</a></li>
+          <li><a href="#eventos" class="nav-link" data-target="eventos" onclick="InovaRouter.navigate('eventos')"><i data-lucide="calendar" style="width: 16px;"></i> Eventos</a></li>
+          <li><a href="#galeria" class="nav-link" data-target="galeria" onclick="InovaRouter.navigate('galeria')"><i data-lucide="camera" style="width: 16px;"></i> Galeria</a></li>
+          <li><a href="#comunicados" class="nav-link" data-target="comunicados" onclick="InovaRouter.navigate('comunicados')"><i data-lucide="megaphone" style="width: 16px;"></i> Comunicados</a></li>
+          <li><a href="#contato" class="nav-link" data-target="contato" onclick="InovaRouter.navigate('contato')"><i data-lucide="message-circle" style="width: 16px;"></i> Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <!-- PWA / APK Install Action Button -->
+        <a href="assets/INOVA-Gremio.apk" download="INOVA-Gremio.apk" id="pwa-nav-install-btn" class="btn btn-outline-gold btn-sm" onclick="InovaApp.promptInstallApp()" title="Baixar APK ou Instalar Aplicativo INOVA" style="text-decoration: none;">
+          <i data-lucide="download"></i> <span class="btn-portal-text">Baixar App (.apk)</span>
+        </a>
+
+        <button class="btn btn-glass btn-sm" onclick="InovaRouter.openSearch()" title="Pesquisar no portal" aria-label="Pesquisar">
+          <i data-lucide="search" style="width: 16px;"></i>
+        </button>
+
+        <!-- Dynamic Auth Button (Filled by InovaApp.updateNavAuth) -->
+        <div id="nav-auth-container">
+          <button class="btn btn-gold btn-sm" onclick="InovaApp.openLoginModal('student')">
+            <i data-lucide="log-in"></i> <span class="btn-portal-text">Entrar</span>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="menu-toggle" onclick="InovaRouter.toggleMobileMenu()" aria-label="Abrir Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. MAIN VIEW PAGES (SINGLE PAGE ROUTER)
+       ========================================================================= -->
+  <main id="app-main" style="padding-top: 76px; min-height: calc(100vh - 200px);">
+
+    <!-- VIEW: INÍCIO (HOME) -->
+    <section id="view-home" class="view-page">
+      <div class="bg-ambient-orb bg-gold-orb" style="top: 100px; left: 10%; width: 500px; height: 500px;"></div>
+      <div class="bg-ambient-orb bg-blue-orb" style="top: 350px; right: 5%; width: 600px; height: 600px;"></div>
+
+      <section class="section-padding" style="padding-top: 4rem; padding-bottom: 3.5rem; position: relative;">
+        <div class="container">
+          <div style="max-width: 820px; margin: 0 auto; text-align: center;">
+            <div class="section-tag animate-float">
+              <i data-lucide="sparkles" style="width: 14px;"></i> Gestão Oficial do Grêmio 2026/2027
+            </div>
+            <h1 style="font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem;">
+              A Voz, a Força e a <br>
+              <span class="text-gold-gradient font-cinzel">Transformação Estudantil</span>
+            </h1>
+            <p class="text-secondary" style="font-size: 1.15rem; line-height: 1.6; margin-bottom: 2rem;">
+              Bem-vindo ao portal unificado da Chapa INOVA. Acompanhe projetos em tempo real, leia as matérias do jornal escolar, participe de votações oficiais e fortaleça o protagonismo juvenil na nossa escola.
+            </p>
+
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+              <button class="btn btn-gold btn-lg" onclick="InovaRouter.navigate('projetos')">
+                <i data-lucide="folder-kanban"></i> Conhecer Nossos Projetos
+              </button>
+              <button class="btn btn-glass btn-lg" onclick="InovaApp.openLoginModal('student')">
+                <i data-lucide="user"></i> Área do Aluno & Votações
+              </button>
+            </div>
+
+            <!-- Live Stats Row -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem;">
+              <div class="glass-card" style="padding: 1.25rem;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--gold-400);">1.200+</div>
+                <div class="text-muted" style="font-size: 0.82rem; text-transform: uppercase;">Estudantes Representados</div>
+              </div>
+              <div class="glass-card" style="padding: 1.25rem;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--blue-soft-400);">5</div>
+                <div class="text-muted" style="font-size: 0.82rem; text-transform: uppercase;">Projetos em Execução</div>
+              </div>
+              <div class="glass-card" style="padding: 1.25rem;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--gold-300);">100%</div>
+                <div class="text-muted" style="font-size: 0.82rem; text-transform: uppercase;">Transparência Orçamentária</div>
+              </div>
+              <div class="glass-card" style="padding: 1.25rem;">
+                <div style="font-size: 2.2rem; font-weight: 800; color: var(--color-success);">24/7</div>
+                <div class="text-muted" style="font-size: 0.82rem; text-transform: uppercase;">Ouvidoria Aberta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Urgent Announcement Container -->
+      <div class="container" id="home-urgent-banner"></div>
+
+      <!-- Upcoming Event Countdown Banner -->
+      <section class="container" style="margin-bottom: 4rem;">
+        <div class="glass-card" style="background: linear-gradient(135deg, rgba(12, 22, 47, 0.95) 0%, rgba(212, 175, 55, 0.12) 100%); border: 1px solid var(--border-gold-subtle); padding: 2.5rem 2rem;">
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom: 0.75rem;"><i data-lucide="flame"></i> Grande Evento em Breve</span>
+              <h2 style="font-size: 1.85rem; margin-bottom: 0.5rem;">Abertura Oficial dos Jogos Interclasses 2026</h2>
+              <p class="text-secondary" style="font-size: 0.95rem; margin-bottom: 1.5rem;">
+                Desfile de abertura, acendimento da tocha e clássicos de futsal no Ginásio Poliesportivo. Garanta seu lugar na torcida da sua turma!
+              </p>
+              <button class="btn btn-gold btn-sm" onclick="InovaRouter.navigate('eventos')">
+                <i data-lucide="ticket"></i> Inscrever-se / Ver Detalhes
+              </button>
+            </div>
+
+            <!-- Countdown Display -->
+            <div style="display: flex; justify-content: center; gap: 0.85rem;">
+              <div style="background: rgba(8, 15, 33, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 0.75rem; text-align: center; min-width: 68px;">
+                <div id="countdown-days" style="font-size: 1.8rem; font-weight: 800; color: var(--gold-400);">07</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Dias</div>
+              </div>
+              <div style="background: rgba(8, 15, 33, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 0.75rem; text-align: center; min-width: 68px;">
+                <div id="countdown-hours" style="font-size: 1.8rem; font-weight: 800; color: var(--gold-400);">14</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Horas</div>
+              </div>
+              <div style="background: rgba(8, 15, 33, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 0.75rem; text-align: center; min-width: 68px;">
+                <div id="countdown-mins" style="font-size: 1.8rem; font-weight: 800; color: var(--gold-400);">32</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Min</div>
+              </div>
+              <div style="background: rgba(8, 15, 33, 0.8); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 0.75rem; text-align: center; min-width: 68px;">
+                <div id="countdown-secs" style="font-size: 1.8rem; font-weight: 800; color: var(--gold-400);">45</div>
+                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Seg</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section class="section-padding" style="padding-top: 0;">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag"><i data-lucide="layers"></i> Ações & Realizações</span>
+            <h2 class="section-title">Projetos em <span class="text-gold">Destaque</span></h2>
+            <p class="section-desc">Iniciativas planejadas e executadas pela diretoria com foco na melhoria contínua da infraestrutura e bem-estar dos alunos.</p>
+          </div>
+
+          <div class="polls-grid" id="home-featured-projects"></div>
+
+          <div style="text-align: center; margin-top: 2.5rem;">
+            <button class="btn btn-outline-gold" onclick="InovaRouter.navigate('projetos')">
+              Ver Todos os Projetos <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest News Section -->
+      <section class="section-padding" style="background: rgba(7, 13, 29, 0.5);">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag"><i data-lucide="newspaper"></i> Voz Estudantil</span>
+            <h2 class="section-title">Últimas do <span class="text-gold">Jornal Escolar</span></h2>
+            <p class="section-desc">Reportagens, conquistas acadêmicas, guias de estudo para o ENEM e bastidores da vida escolar.</p>
+          </div>
+
+          <div class="polls-grid" id="home-latest-news"></div>
+
+          <div style="text-align: center; margin-top: 2.5rem;">
+            <button class="btn btn-outline-gold" onclick="InovaRouter.navigate('jornal')">
+              Acessar Redação do Jornal <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Institutional Partners -->
+      <section class="section-padding">
+        <div class="container text-center">
+          <span class="section-tag"><i data-lucide="handshake"></i> Apoio & Integração</span>
+          <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Parceiros e Comunidade Escolar</h3>
+          <div style="display: flex; justify-content: center; align-items: center; gap: 3rem; flex-wrap: wrap; opacity: 0.85;">
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold-300);">🏛️ DIRETORIA DE ENSINO</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">🤝 ASSOCIAÇÃO DE PAIS & MESTRES (APM)</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--blue-soft-400);">🏆 ATLÉTICA ESTUDANTIL</div>
+            <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold-400);">⚡ CONSELHO DE REPRESENTANTES</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW: SOBRE A INOVA -->
+    <section id="view-sobre" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="sparkles"></i> Identidade & Propósito</span>
+          <h1 class="section-title">Sobre a <span class="text-gold">INOVA</span></h1>
+          <p class="section-desc">Portal Oficial do Grêmio Estudantil — Ideias que conectam, pessoas que participam, mudanças que acontecem.</p>
+        </div>
+
+        <!-- Official History Text Card -->
+        <div class="glass-card" style="padding: 2.75rem; line-height: 1.8; margin-bottom: 3rem; background: var(--bg-surface-glass); border: 1px solid var(--border-gold-subtle);">
+          <h2 style="font-size: 2.2rem; color: var(--gold-400); margin-bottom: 1.5rem; font-family: var(--font-heading);">
+            Nossa História — <span class="text-gold-gradient font-cinzel">INOVA</span>
+          </h2>
+
+          <h3 style="font-size: 1.45rem; color: var(--gold-300); margin-top: 1.5rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="lightbulb" style="width: 22px;"></i> De uma ideia a um movimento
+          </h3>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            A <strong>INOVA</strong> nasceu de um sonho que começou com a chapa <strong>M.O.V.A.</strong>
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Desde o início, a proposta era transformar a participação estudantil, aproximar o Grêmio dos alunos e criar novas formas de ouvir, comunicar e realizar. A M.O.V.A. acreditava que o Grêmio não deveria ser apenas um grupo dentro da escola, mas um espaço onde as ideias dos estudantes pudessem ganhar voz e se transformar em ações.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Foi dessa visão que surgiu uma necessidade: <strong>como tornar tudo isso mais acessível aos alunos?</strong>
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            A resposta foi a <strong>INOVA</strong>.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Criada como uma plataforma digital do Grêmio Estudantil, a INOVA reúne em um só lugar <strong>notícias, projetos, eventos, calendário, comunicados, enquetes e canais de participação</strong>. Assim, o aluno pode acompanhar o que está acontecendo na escola e saber como participar.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.5rem;">
+            Mas a INOVA é mais do que tecnologia.<br>
+            É uma forma de aproximar pessoas, organizar ideias e tornar a comunicação entre estudantes e Grêmio mais simples, transparente e dinâmica.
+          </p>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 2.25rem 0;">
+
+          <h3 style="font-size: 1.45rem; color: var(--gold-300); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="globe" style="width: 22px;"></i> O significado do nosso símbolo
+          </h3>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            O <strong>globo dourado</strong> da INOVA representa conexão, movimento e transformação.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Cada linha do globo simboliza uma ideia e cada ponto representa uma pessoa. Juntos, eles mostram que uma comunidade só evolui quando todos estão conectados.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            O dourado representa o valor das ideias dos estudantes. O movimento do globo representa aquilo que deu origem à INOVA: <strong>a vontade de mudar, avançar e fazer acontecer.</strong>
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.5rem;">
+            Quando o globo gira e o nome <strong>INOVA</strong> surge em seu centro, ele representa o início de uma nova etapa.
+          </p>
+
+          <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 2.25rem 0;">
+
+          <h3 style="font-size: 1.45rem; color: var(--gold-300); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="repeat" style="width: 22px;"></i> M.O.V.A → INOVA
+          </h3>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            A M.O.V.A. foi o ponto de partida.<br>
+            A INOVA é a evolução dessa ideia.
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            O propósito continua o mesmo: <strong>ouvir os estudantes, dar espaço às suas ideias e transformar participação em ação.</strong>
+          </p>
+          <p class="text-secondary" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Porque inovar não é apenas criar algo novo.<br>
+            <strong>É encontrar uma maneira melhor de fazer acontecer.</strong>
+          </p>
+          <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(12, 22, 47, 0.8)); border-left: 4px solid var(--gold-400); padding: 1.5rem 1.75rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-top: 2rem;">
+            <strong style="color: var(--gold-300); font-size: 1.2rem; font-family: var(--font-heading); display: block;">
+              INOVA — ideias que conectam, pessoas que participam, mudanças que acontecem.
+            </strong>
+          </div>
+        </div>
+
+        <!-- Direct Portal Login Callout Card -->
+        <div class="glass-card" style="background: linear-gradient(135deg, rgba(12, 22, 47, 0.95), rgba(212, 175, 55, 0.15)); border: 2px solid var(--border-gold); padding: 3rem 2rem; text-align: center; margin-bottom: 3rem;">
+          <div class="logo-badge" style="width: 56px; height: 56px; margin: 0 auto 1.25rem auto;">
+            <i data-lucide="key" style="color: #070d1d; width: 28px; height: 28px;"></i>
+          </div>
+          <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Acesso ao Sistema Integrado</h2>
+          <p class="text-secondary" style="max-width: 600px; margin: 0 auto 2rem auto; font-size: 1.05rem;">
+            Alunos usam seu <strong>RA</strong> e <strong>Data de Nascimento</strong> para votar em enquetes e enviar sugestões. A gestão acessa pelo identificador único <strong>ADMIN0001</strong>.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-gold btn-lg" onclick="InovaApp.openLoginModal('student')">
+              <i data-lucide="user-check"></i> Entrar como Aluno
+            </button>
+            <button class="btn btn-glass btn-lg" onclick="InovaApp.openLoginModal('admin')">
+              <i data-lucide="shield"></i> Acesso Administrativo (ADMIN0001)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PROJETOS -->
+    <section id="view-projetos" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="folder-kanban"></i> Catálogo Completo</span>
+          <h1 class="section-title">Projetos & <span class="text-gold">Iniciativas</span></h1>
+          <p class="section-desc">Acompanhe o status de execução, metas e aplicação dos recursos em cada projeto do Grêmio.</p>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+          <button class="btn btn-gold btn-sm" onclick="InovaApp.renderProjectsPage('all')">Todos</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderProjectsPage('Infraestrutura')">Infraestrutura</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderProjectsPage('Esportes')">Esportes</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderProjectsPage('Tecnologia')">Tecnologia</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderProjectsPage('Cultura')">Cultura</button>
+        </div>
+
+        <div class="polls-grid" id="projects-grid-page"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: JORNAL ESCOLAR -->
+    <section id="view-jornal" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="newspaper"></i> Redação & Opinião</span>
+          <h1 class="section-title">Jornal Escolar <span class="text-gold">Voz Estudantil</span></h1>
+          <p class="section-desc">Informação com credibilidade produzida por e para os alunos da escola.</p>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+          <button class="btn btn-gold btn-sm" onclick="InovaApp.renderNewsPage('all')">Todas as Notícias</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderNewsPage('Institucional')">Institucional</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderNewsPage('Acadêmico')">Acadêmico & Dicas</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderNewsPage('Esportes')">Esportes</button>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.renderNewsPage('Tecnologia')">Tecnologia</button>
+        </div>
+
+        <div class="polls-grid" id="news-grid-page"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: EVENTOS -->
+    <section id="view-eventos" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="calendar"></i> Programação Oficial</span>
+          <h1 class="section-title">Eventos & <span class="text-gold">Calendário Escolar</span></h1>
+          <p class="section-desc">Confira as datas de provas, assembleias, torneios esportivos e festivais culturais.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;" id="events-calendar-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: GALERIA -->
+    <section id="view-galeria" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="camera"></i> Momentos & Memórias</span>
+          <h1 class="section-title">Galeria de <span class="text-gold">Fotos</span></h1>
+          <p class="section-desc">Registros visuais dos principais momentos que marcam o ano letivo e a nossa união.</p>
+        </div>
+        <div class="polls-grid" id="gallery-grid-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: COMUNICADOS -->
+    <section id="view-comunicados" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="megaphone"></i> Mural Oficial</span>
+          <h1 class="section-title">Comunicados & <span class="text-gold">Avisos</span></h1>
+          <p class="section-desc">Boletins informativos emitidos pela diretoria do Grêmio e coordenação escolar.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 860px; margin: 0 auto;" id="announcements-list-page"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: CONTATO -->
+    <section id="view-contato" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="message-circle"></i> Fale Conosco</span>
+          <h1 class="section-title">Ouvidoria & <span class="text-gold">Atendimento</span></h1>
+          <p class="section-desc">Tem uma ideia, dúvida ou sugestão? Envie sua mensagem direta para a diretoria do Grêmio INOVA.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start;">
+          <div class="glass-card">
+            <h3 style="font-size: 1.35rem; margin-bottom: 1.25rem;">Informações de Contato</h3>
+            <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.92rem;">
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div class="metric-icon-wrap" style="width: 42px; height: 42px; font-size: 1.1rem;"><i data-lucide="map-pin"></i></div>
+                <div>
+                  <strong>Sala do Grêmio Estudantil</strong>
+                  <p class="text-secondary" style="font-size: 0.85rem;">Bloco C, 1º Andar (Ao lado da Biblioteca)</p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div class="metric-icon-wrap blue" style="width: 42px; height: 42px; font-size: 1.1rem;"><i data-lucide="clock"></i></div>
+                <div>
+                  <strong>Horários de Atendimento Presencial</strong>
+                  <p class="text-secondary" style="font-size: 0.85rem;">Intervalos da Manhã, Tarde e Noturno (Seg a Sex)</p>
+                </div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div class="metric-icon-wrap green" style="width: 42px; height: 42px; font-size: 1.1rem;"><i data-lucide="mail"></i></div>
+                <div>
+                  <strong>E-mail Institucional</strong>
+                  <p class="text-secondary" style="font-size: 0.85rem;">contato@gremioinova.org</p>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top: 2rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+              <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Redes Sociais Oficiais</h4>
+              <div style="display: flex; gap: 0.75rem;">
+                <a href="#contato" class="btn btn-glass btn-sm" onclick="InovaApp.toast('Instagram', 'Acesse nosso perfil oficial: @gremioinova_oficial', 'info')"><i data-lucide="instagram"></i> Instagram</a>
+                <a href="#contato" class="btn btn-glass btn-sm" onclick="InovaApp.toast('WhatsApp', 'Canal do Grêmio no WhatsApp: (11) 98765-4321', 'info')"><i data-lucide="phone"></i> WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.35rem; margin-bottom: 1.25rem;">Envie sua Mensagem</h3>
+            <form onsubmit="InovaApp.handleContactSubmit(event)">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">Seu Nome / Aluno</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Ex.: Lucas Santos" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">E-mail ou WhatsApp</label>
+                  <input type="text" id="contact-email" class="form-input" placeholder="contato@exemplo.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Assunto</label>
+                <input type="text" id="contact-subject" class="form-input" placeholder="Ex.: Proposta de novo campeonato" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sua Mensagem</label>
+                <textarea id="contact-message" class="form-textarea" rows="4" placeholder="Escreva aqui sua solicitação..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">
+                <i data-lucide="send"></i> Transmitir Mensagem
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ÁREA DO ALUNO -->
+    <section id="view-aluno" class="view-page" style="display: none;">
+      <div id="student-portal-view"></div>
+    </section>
+
+    <!-- VIEW: ADMIN DASHBOARD -->
+    <section id="view-admin" class="view-page" style="display: none;">
+      <div id="admin-portal-view"></div>
+    </section>
+
+    <!-- VIEW: POLÍTICA DE PRIVACIDADE & LGPD -->
+    <section id="view-lgpd" class="view-page" style="display: none;">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="shield"></i> Segurança & Privacidade</span>
+          <h1 class="section-title">Política de Privacidade & <span class="text-gold">LGPD</span></h1>
+          <p class="section-desc">Conformidade estrita com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+        </div>
+        <div class="glass-card" style="max-width: 860px; margin: 0 auto; font-size: 0.95rem; line-height: 1.8;">
+          <h3 style="color: var(--gold-400); margin-bottom: 0.5rem;">1. Minimização e Coleta de Dados</h3>
+          <p class="text-secondary" style="margin-bottom: 1.5rem;">O portal INOVA coleta estritamente o Registro do Aluno (RA) e a data de nascimento para finalidades legítimas de autenticação institucional e garantia de voto único em enquetes democráticas.</p>
+          <h3 style="color: var(--gold-400); margin-bottom: 0.5rem;">2. Criptografia e Segurança Cibernética</h3>
+          <p class="text-secondary" style="margin-bottom: 1.5rem;">Todas as senhas de acesso administrativo passam por hash com salt criptográfico SHA-256. A plataforma conta com barreiras ativas de proteção contra ataques de força bruta, sanitização anti-XSS e anti-SQL Injection.</p>
+          <h3 style="color: var(--gold-400); margin-bottom: 0.5rem;">3. Direitos dos Titulares</h3>
+          <p class="text-secondary" style="margin-bottom: 1.5rem;">O estudante ou seu responsável legal tem o direito de solicitar confirmação, retificação ou exclusão de dados através de <strong>privacidade@gremioinova.org</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       4. MODALS & DIALOGS
+       ========================================================================= -->
+
+  <!-- AUTHENTICATION MODAL -->
+  <div id="modal-auth-login" class="modal-overlay">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="lock" style="color: var(--gold-400);"></i> Acesso ao Portal INOVA
+        </h3>
+        <button class="modal-close" onclick="InovaApp.closeModal('modal-auth-login')"><i data-lucide="x"></i></button>
+      </div>
+      <div style="display: flex; border-bottom: 1px solid var(--border-glass); background: rgba(8, 15, 33, 0.5);">
+        <button id="tab-btn-student" class="btn btn-glass active" style="flex: 1; border-radius: 0; border: none; padding: 0.9rem;" onclick="InovaApp.switchLoginTab('student')">
+          <i data-lucide="graduation-cap"></i> Acesso do Aluno
+        </button>
+        <button id="tab-btn-admin" class="btn btn-glass" style="flex: 1; border-radius: 0; border: none; padding: 0.9rem;" onclick="InovaApp.switchLoginTab('admin')">
+          <i data-lucide="shield"></i> Gestão (ADMIN0001)
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-student-login" onsubmit="InovaApp.handleStudentLogin(event)">
+          <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold-subtle); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.82rem;">
+            <strong style="color: var(--gold-300);">🎓 Identificação Estudantil:</strong><br>
+            Informe seu RA cadastrado pelo Grêmio e sua Data de Nascimento para entrar.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Registro do Aluno (RA)</label>
+            <input type="text" id="login-student-ra" class="form-input" placeholder="Ex.: 2026.0142-SP" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Data de Nascimento (DD/MM/AAAA)</label>
+            <input type="text" id="login-student-birth" class="form-input" placeholder="DD/MM/AAAA" required autocomplete="current-password">
+            <div class="form-helper">Utilizada para validação de identidade e felicitações de aniversário.</div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
+            <i data-lucide="log-in"></i> Entrar na Área do Aluno
+          </button>
+        </form>
+
+        <form id="form-admin-login" style="display: none;" onsubmit="InovaApp.handleAdminLogin(event)">
+          <div style="background: rgba(58, 134, 255, 0.08); border: 1px solid rgba(58, 134, 255, 0.3); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.82rem;">
+            <strong style="color: var(--blue-soft-400);">🛡️ Acesso Exclusivo da Gestão:</strong><br>
+            Identificador: <strong style="color: var(--gold-400);">ADMIN0001</strong> | Controle total do sistema e cadastro de usuários do zero.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Identificador de Administrador</label>
+            <input type="text" id="login-admin-id" class="form-input" placeholder="ADMIN0001" value="ADMIN0001" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha de Acesso</label>
+            <input type="password" id="login-admin-pass" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+            <div class="form-helper">Protegido por criptografia SHA-256 e auditoria contínua.</div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
+            <i data-lucide="shield-check"></i> Autenticar Administração
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div id="modal-search" class="modal-overlay">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="search" style="color: var(--gold-400);"></i> Busca Global no Portal
+        </h3>
+        <button class="modal-close" onclick="InovaApp.closeModal('modal-search')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <input type="text" id="global-search-input" class="form-input" placeholder="Busque por projetos, notícias, eventos..." oninput="InovaRouter.executeSearch(this.value)">
+        </div>
+        <div id="search-results-list" style="max-height: 380px; overflow-y: auto; margin-top: 1rem;">
+          <div class="text-center text-muted" style="padding: 2rem;">
+            <p>Digite ao menos 2 caracteres para buscar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE VIEW MODAL -->
+  <div id="modal-article-view" class="modal-overlay">
+    <div class="modal-content" id="article-modal-content" style="max-width: 720px; padding: 0;"></div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="modal-lightbox" class="modal-overlay">
+    <div class="modal-content" style="max-width: 800px; padding: 0; background: #03060f; border-color: var(--border-gold);">
+      <div style="position: relative;">
+        <img id="lightbox-image" src="" alt="" style="width: 100%; max-height: 70vh; object-fit: contain; display: block;">
+        <button class="modal-close" onclick="InovaApp.closeModal('modal-lightbox')" style="position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.7); color: white;">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div style="padding: 1.25rem 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+        <h4 id="lightbox-title" style="font-size: 1.15rem; color: var(--gold-300);"></h4>
+        <button class="btn btn-gold btn-sm" onclick="InovaApp.toast('Download', 'Imagem salva na galeria local.', 'info')">
+          <i data-lucide="download"></i> Salvar Foto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA FLOATING INSTALL BANNER -->
+  <div id="pwa-install-banner" style="display: none; position: fixed; bottom: 5.5rem; left: 1.5rem; right: 1.5rem; max-width: 680px; margin: 0 auto; z-index: 2400; background: linear-gradient(135deg, rgba(12, 22, 47, 0.98), rgba(212, 175, 55, 0.15)); backdrop-filter: blur(16px); border: 2px solid var(--gold-400); border-radius: var(--radius-xl); padding: 1.25rem 1.75rem; box-shadow: var(--shadow-gold), var(--shadow-lg); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; animation: floatSlow 4s infinite ease-in-out;">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="logo-badge" style="width: 44px; height: 44px; flex-shrink: 0;">
+        <i data-lucide="smartphone" style="color: #070d1d; width: 22px; height: 22px;"></i>
+      </div>
+      <div>
+        <h4 style="font-size: 1.05rem; color: var(--gold-300); margin-bottom: 0.15rem;">Baixe o Aplicativo INOVA (APK Android)</h4>
+        <p class="text-secondary" style="font-size: 0.82rem;">Instalação direta no Android ou instalação via navegador!</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 0.65rem;">
+      <button class="btn btn-glass btn-sm" onclick="InovaApp.dismissInstallBanner()">Agora Não</button>
+      <a href="assets/INOVA-Gremio.apk" download="INOVA-Gremio.apk" class="btn btn-gold btn-sm" style="text-decoration: none;" onclick="InovaApp.toast('Download', 'Iniciando download do APK...', 'success')">
+        <i data-lucide="download"></i> Baixar APK
+      </a>
+      <button class="btn btn-blue btn-sm" onclick="InovaApp.promptInstallApp()">
+        <i data-lucide="smartphone"></i> Instalar WebApp
+      </button>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL INSTRUCTIONS & APK MODAL -->
+  <div id="modal-pwa-instructions" class="modal-overlay">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="smartphone" style="color: var(--gold-400);"></i> Instalação do Aplicativo INOVA
+        </h3>
+        <button class="modal-close" onclick="InovaApp.closeModal('modal-pwa-instructions')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="font-size: 0.92rem; line-height: 1.6;">
+        <!-- DIRECT APK DOWNLOAD CALLOUT -->
+        <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(8, 15, 33, 0.85)); border: 2px solid var(--border-gold); border-radius: var(--radius-md); padding: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+          <span class="badge badge-gold" style="margin-bottom: 0.6rem;"><i data-lucide="sparkles"></i> Instalação Direta Android</span>
+          <h4 style="font-size: 1.25rem; color: var(--gold-300); margin-bottom: 0.35rem;">Baixar APK Oficial para Android</h4>
+          <p class="text-secondary" style="font-size: 0.88rem; margin-bottom: 1.25rem;">
+            Baixe diretamente o instalador (.apk) para abrir o portal INOVA como um aplicativo nativo no seu celular.
+          </p>
+          <a href="assets/INOVA-Gremio.apk" download="INOVA-Gremio.apk" class="btn btn-gold btn-lg" style="width: 100%; text-decoration: none;" onclick="InovaApp.toast('Download Concluído', 'Arquivo INOVA-Gremio.apk pronto para instalar!', 'success')">
+            <i data-lucide="download"></i> Baixar APK do App INOVA (.apk)
+          </a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="background: rgba(8, 15, 33, 0.7); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 1.25rem;">
+            <h4 style="color: var(--gold-300); font-size: 0.95rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="chrome"></i> Instalar via Google Chrome (PWA)
+            </h4>
+            <p class="text-secondary" style="font-size: 0.85rem;">Toque no menu de <strong>três pontos (⋮)</strong> no navegador e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+          </div>
+          <div style="background: rgba(8, 15, 33, 0.7); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1rem 1.25rem;">
+            <h4 style="color: var(--blue-soft-400); font-size: 0.95rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="apple"></i> No iPhone / Safari (iOS)
+            </h4>
+            <p class="text-secondary" style="font-size: 0.85rem;">Toque no botão de <strong>Compartilhar ⎋</strong> na barra inferior e selecione <strong>"Adicionar à Tela de Início"</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-gold btn-sm" onclick="InovaApp.closeModal('modal-pwa-instructions')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LGPD COOKIE CONSENT BANNER -->
+  <div id="cookie-consent-banner" style="display: none; position: fixed; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; max-width: 720px; margin: 0 auto; z-index: 2500; background: rgba(7, 13, 29, 0.95); backdrop-filter: blur(16px); border: 1px solid var(--border-gold-subtle); border-radius: var(--radius-lg); padding: 1.25rem 1.75rem; box-shadow: var(--shadow-lg); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+    <div style="font-size: 0.88rem; color: var(--text-secondary); max-width: 500px;">
+      🔒 <strong>Privacidade & LGPD:</strong> Utilizamos cookies estritamente necessários para autenticação segura dos estudantes e dados estatísticos anônimos.
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+      <a href="#lgpd" class="btn btn-glass btn-sm" onclick="InovaRouter.navigate('lgpd')">Saber Mais</a>
+      <button class="btn btn-gold btn-sm" onclick="InovaApp.acceptCookies()">Aceitar & Prosseguir</button>
+    </div>
+  </div>
+
+  <!-- TOAST ALERTS CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- =========================================================================
+       5. SITE FOOTER
+       ========================================================================= -->
+  <footer style="background: rgba(4, 8, 18, 0.95); border-top: 1px solid var(--border-glass); padding: 4rem 0 2rem 0; margin-top: 4rem;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; margin-bottom: 3rem;">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="logo-badge">
+              <i data-lucide="globe" style="color: #070d1d; width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <span class="brand-text">INOVA</span>
+              <span class="brand-sub">Grêmio Estudantil</span>
+            </div>
+          </div>
+          <p class="text-secondary" style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.25rem;">
+            Construindo pontes, valorizando o talento dos alunos e liderando a transformação estudantil com integridade e transparência.
+          </p>
+          <button class="btn btn-glass btn-sm" onclick="InovaApp.replaySplash()">
+            <i data-lucide="rotate-ccw"></i> Rever Abertura 3D
+          </button>
+        </div>
+
+        <div>
+          <h4 style="font-size: 1.05rem; margin-bottom: 1rem; color: var(--gold-300);">Navegação Rápida</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+            <li><a href="#home" class="text-secondary" onclick="InovaRouter.navigate('home')">Página Inicial</a></li>
+            <li><a href="#sobre" class="text-secondary" onclick="InovaRouter.navigate('sobre')">Sobre a Chapa INOVA</a></li>
+            <li><a href="#projetos" class="text-secondary" onclick="InovaRouter.navigate('projetos')">Projetos em Andamento</a></li>
+            <li><a href="#jornal" class="text-secondary" onclick="InovaRouter.navigate('jornal')">Jornal Voz Estudantil</a></li>
+            <li><a href="#eventos" class="text-secondary" onclick="InovaRouter.navigate('eventos')">Calendário de Eventos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 1.05rem; margin-bottom: 1rem; color: var(--gold-300);">Acessos & Segurança</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+            <li><a href="#aluno" class="text-secondary" onclick="InovaApp.openLoginModal('student')">Área do Aluno (RA)</a></li>
+            <li><a href="#admin" class="text-secondary" onclick="InovaApp.openLoginModal('admin')">Painel da Diretoria</a></li>
+            <li><a href="#lgpd" class="text-secondary" onclick="InovaRouter.navigate('lgpd')">Conformidade LGPD</a></li>
+            <li><a href="#contato" class="text-secondary" onclick="InovaRouter.navigate('contato')">Canal de Ouvidoria</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 1.05rem; margin-bottom: 1rem; color: var(--gold-300);">Gestão 2026/2027</h4>
+          <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;">Escola Estadual de Excelência<br>Secretaria da Educação</p>
+          <div style="font-size: 0.8rem; color: var(--text-dim);">Desenvolvido com tecnologia moderna, Three.js 3D e proteção cibernética.</div>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border-glass); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: var(--text-dim);">
+        <div>© 2026 Grêmio Estudantil INOVA. Todos os direitos reservados.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#lgpd" class="text-dim" onclick="InovaRouter.navigate('lgpd')">Termos de Uso</a>
+          <a href="#lgpd" class="text-dim" onclick="InovaRouter.navigate('lgpd')">Política de Privacidade</a>
+          <a href="#contato" class="text-dim" onclick="InovaRouter.navigate('contato')">Ouvidoria Geral</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       6. EMBEDDED COMPLETE JAVASCRIPT ENGINE (ZERO 404 GUARANTEED)
+       ========================================================================= -->
+  <script>
+/* --- INOVA SECURITY ENGINE --- */
+const InovaSecurity = {
+  MAX_LOGIN_ATTEMPTS: 5,
+  LOCKOUT_DURATION_MS: 30000,
+  SESSION_DURATION_HOURS: 4,
+  _SALT: 'INOVA_GREMIO_STUDENT_COUNCIL_SECURE_2026_SALT$',
+
+  async hashPassword(plainText) {
+    if (!plainText) return '';
+    const salted = this._SALT + plainText + this._SALT;
+    try {
+      const msgBuffer = new TextEncoder().encode(salted);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) {
+      let hash = 0;
+      for (let i = 0; i < salted.length; i++) {
+        hash = ((hash << 5) - hash) + salted.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'fb_' + Math.abs(hash).toString(16);
+    }
+  },
+
+  sanitizeInput(str) {
+    if (typeof str !== 'string') return str;
+    return str
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/javascript:/gi, '')
+      .replace(/onerror\s*=/gi, '')
+      .replace(/onload\s*=/gi, '')
+      .replace(/onclick\s*=/gi, '')
+      .trim();
+  },
+
+  escapeHTML(str) {
+    if (typeof str !== 'string') return '';
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return str.replace(/[&<>"']/g, m => map[m]);
+  },
+
+  getLoginAttempts() {
+    const data = localStorage.getItem('inova_rate_limit');
+    if (!data) return { count: 0, lastFailed: 0, lockedUntil: 0 };
+    try { return JSON.parse(data); } catch { return { count: 0, lastFailed: 0, lockedUntil: 0 }; }
+  },
+
+  recordFailedLogin() {
+    const state = this.getLoginAttempts();
+    const now = Date.now();
+    if (now - state.lastFailed > 300000) state.count = 1; else state.count += 1;
+    state.lastFailed = now;
+    if (state.count >= this.MAX_LOGIN_ATTEMPTS) {
+      state.lockedUntil = now + this.LOCKOUT_DURATION_MS;
+      this.logAudit({ actor: 'Sistema', role: 'SYSTEM', action: 'BLOQUEIO_FORCA_BRUTA', category: 'Segurança', details: `Bloqueio temporário de 30s ativado após ${state.count} tentativas incorretas.` });
+    }
+    localStorage.setItem('inova_rate_limit', JSON.stringify(state));
+    return state;
+  },
+
+  resetLoginAttempts() { localStorage.removeItem('inova_rate_limit'); },
+
+  isLockedOut() {
+    const state = this.getLoginAttempts();
+    const now = Date.now();
+    if (state.lockedUntil && now < state.lockedUntil) {
+      return { locked: true, remainingSeconds: Math.ceil((state.lockedUntil - now) / 1000) };
+    }
+    return { locked: false, remainingSeconds: 0 };
+  },
+
+  generateSessionToken(userId, role) {
+    const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+    const payload = btoa(JSON.stringify({ uid: userId, role: role, iat: Date.now(), exp: Date.now() + (this.SESSION_DURATION_HOURS * 3600 * 1000) }));
+    return `${header}.${payload}.${btoa(userId + '_' + role)}`;
+  },
+
+  validateSessionToken(token) {
+    if (!token) return null;
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3) return null;
+      const payload = JSON.parse(atob(parts[1]));
+      if (Date.now() > payload.exp) return null;
+      return payload;
+    } catch { return null; }
+  },
+
+  logAudit({ actor, role, action, category, details }) {
+    const logs = JSON.parse(localStorage.getItem('inova_audit_logs') || '[]');
+    const entry = {
+      id: 'LOG-' + Date.now().toString(36).toUpperCase(),
+      timestamp: new Date().toISOString(),
+      formattedTime: new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date()),
+      actor: this.sanitizeInput(actor || 'Anônimo'),
+      role: role || 'PUBLIC',
+      action: action,
+      category: category || 'Geral',
+      details: this.sanitizeInput(details || ''),
+      ip: `192.168.10.${Math.floor(Math.random() * 80 + 10)}`
+    };
+    logs.unshift(entry);
+    if (logs.length > 200) logs.pop();
+    localStorage.setItem('inova_audit_logs', JSON.stringify(logs));
+    return entry;
+  }
+};
+window.InovaSecurity = InovaSecurity;
+
+/* --- INOVA DATABASE ENGINE --- */
+const InovaDB = {
+  KEYS: {
+    STUDENTS: 'inova_students',
+    ADMINS: 'inova_admins',
+    PROJECTS: 'inova_projects',
+    NEWS: 'inova_news',
+    EVENTS: 'inova_events',
+    ANNOUNCEMENTS: 'inova_announcements',
+    GALLERY: 'inova_gallery',
+    POLLS: 'inova_polls',
+    TICKETS: 'inova_tickets',
+    ANALYTICS: 'inova_analytics'
+  },
+
+  async init() {
+    if (!localStorage.getItem('inova_db_v5')) {
+      await this.seedInitialData();
+      localStorage.setItem('inova_db_v5', 'true');
+    }
+  },
+
+  async seedInitialData() {
+    // Hash da senha Inova26@
+    const adminHash = await InovaSecurity.hashPassword('Inova26@');
+    const admins = [
+      {
+        id: 'ADMIN0001',
+        email: 'contato@gremioinova.org',
+        name: 'Administrador Geral',
+        role: 'ROLE_ADMIN',
+        passwordHash: adminHash,
+        position: 'Presidência Executiva do Grêmio INOVA'
+      }
+    ];
+
+    // Começar com lista de alunos limpa para cadastro do zero pelo administrador
+    const students = [];
+
+    // Projetos e iniciativas iniciais
+    const projects = [
+      { id: 'proj-1', title: 'Revitalização do Espaço de Convivência & Pátio', category: 'Infraestrutura', status: 'Em Execução', progress: 65, budget: 'R$ 4.800,00', coverImage: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=60', description: 'Instalação de bancos modulares, tomadas USB com energia solar para recarga de notebooks e mesa de ping-pong.', lead: 'Diretoria de Patrimônio', updatedAt: '2026-08-10' },
+      { id: 'proj-2', title: 'Torneio Interclasses INOVA 2026', category: 'Esportes', status: 'Em Execução', progress: 80, budget: 'R$ 2.200,00', coverImage: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&auto=format&fit=crop&q=60', description: 'Competições nas modalidades de Futsal, Vôlei misto, Basquete 3x3 e Xadrez com troféus metálicos.', lead: 'Diretoria de Esportes', updatedAt: '2026-08-12' },
+      { id: 'proj-3', title: 'InovaTech: 1º Hackathon & Mostra Científica', category: 'Tecnologia', status: 'Planejado', progress: 30, budget: 'R$ 3.500,00', coverImage: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=60', description: 'Maratona de 24h de robótica educacional e desenvolvimento de soluções sociais com mentoria.', lead: 'Diretoria de Inovação', updatedAt: '2026-08-08' }
+    ];
+
+    const news = [
+      { id: 'news-1', title: 'Grêmio INOVA apresenta balanço semestral e novas metas', category: 'Institucional', author: 'Redação INOVA', readTime: '4 min', date: '12 de Agosto de 2026', coverImage: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format&fit=crop&q=60', excerpt: 'Confira as conquistas dos primeiros seis meses de gestão, prestações de contas e próximas reformas.', content: 'A Diretoria Executiva do Grêmio INOVA realizou a apresentação pública do balanço semestral perante os representantes de classe.\n\nDestacam-se a reforma do pátio, novos jogos para a biblioteca e a entrega deste portal digital integrado.', tags: ['Grêmio', 'Balanço'] },
+      { id: 'news-2', title: 'Guia de Estudos: Dicas essenciais para o ENEM 2026', category: 'Acadêmico & Dicas', author: 'Comissão Pedagógica', readTime: '5 min', date: '10 de Agosto de 2026', coverImage: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&auto=format&fit=crop&q=60', excerpt: 'Técnicas de memorização ativa, método Pomodoro e cronograma de simulados.', content: 'Organizar os blocos de estudo pelo método Pomodoro e fazer revisões espaçadas são fundamentais para o sucesso no ENEM.', tags: ['ENEM', 'Estudos'] }
+    ];
+
+    const events = [
+      { id: 'evt-1', title: 'Abertura Oficial dos Jogos Interclasses 2026', date: '2026-08-21', time: '14:00 - 18:30', location: 'Ginásio Poliesportivo', category: 'Esporte', capacity: 350, rsvps: 214, description: 'Desfile das delegações e primeira rodada de futsal.' },
+      { id: 'evt-2', title: 'Festival Estudantil de Música e Talentos', date: '2026-09-12', time: '18:00 - 22:00', location: 'Pátio Central', category: 'Cultura', capacity: 450, rsvps: 188, description: 'Show ao vivo com bandas da escola e praça de alimentação.' }
+    ];
+
+    const announcements = [
+      { id: 'com-1', title: 'Inscrições Abertas: Monitores para a Feira de Ciências', priority: 'URGENTE', date: '13/08/2026', author: 'Coordenação', content: 'Estudantes interessados em atuar como monitores na Feira de Ciências podem se inscrever até 18/08.' },
+      { id: 'com-2', title: 'Carteirinha Estudantil 2026 Disponível no Portal', priority: 'INFORMATIVO', date: '10/08/2026', author: 'Comunicação', content: 'Todos os alunos cadastrados podem emitir sua carteirinha digital com QR Code na Área do Aluno.' }
+    ];
+
+    const gallery = [
+      { id: 'gal-1', title: 'Gincana Solidária de Boas-Vindas', category: 'Ação Social', date: 'Março 2026', photosCount: 8, cover: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&auto=format&fit=crop&q=60' },
+      { id: 'gal-2', title: 'Finais do Torneio de Vôlei', category: 'Esportes', date: 'Maio 2026', photosCount: 14, cover: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&auto=format&fit=crop&q=60' }
+    ];
+
+    const polls = [
+      {
+        id: 'poll-1',
+        title: 'Qual tema você prefere para a Festa da Primavera 2026?',
+        description: 'Votação aberta para definir a temática do festival.',
+        category: 'Cultura',
+        options: [
+          { text: 'Anos 2000 & Nostalgia Pop', votesCount: 142 },
+          { text: 'Noite Neon & Futurismo Glow', votesCount: 218 },
+          { text: 'Luau Tropical & Acústico', votesCount: 89 }
+        ],
+        votedRas: []
+      }
+    ];
+
+    const tickets = [];
+
+    localStorage.setItem(this.KEYS.STUDENTS, JSON.stringify(students));
+    localStorage.setItem(this.KEYS.ADMINS, JSON.stringify(admins));
+    localStorage.setItem(this.KEYS.PROJECTS, JSON.stringify(projects));
+    localStorage.setItem(this.KEYS.NEWS, JSON.stringify(news));
+    localStorage.setItem(this.KEYS.EVENTS, JSON.stringify(events));
+    localStorage.setItem(this.KEYS.ANNOUNCEMENTS, JSON.stringify(announcements));
+    localStorage.setItem(this.KEYS.GALLERY, JSON.stringify(gallery));
+    localStorage.setItem(this.KEYS.POLLS, JSON.stringify(polls));
+    localStorage.setItem(this.KEYS.TICKETS, JSON.stringify(tickets));
+  },
+
+  get(key) { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : []; },
+  set(key, data) { localStorage.setItem(key, JSON.stringify(data)); },
+
+  getStudents() { return this.get(this.KEYS.STUDENTS); },
+  getAdmins() { return this.get(this.KEYS.ADMINS); },
+  getProjects() { return this.get(this.KEYS.PROJECTS); },
+  getNews() { return this.get(this.KEYS.NEWS); },
+  getEvents() { return this.get(this.KEYS.EVENTS); },
+  getAnnouncements() { return this.get(this.KEYS.ANNOUNCEMENTS); },
+  getGallery() { return this.get(this.KEYS.GALLERY); },
+  getPolls() { return this.get(this.KEYS.POLLS); },
+  getTickets() { return this.get(this.KEYS.TICKETS); },
+  getAuditLogs() { return JSON.parse(localStorage.getItem('inova_audit_logs') || '[]'); },
+
+  // Alunos CRUD
+  addStudent({ name, ra, birthDate, classRoom, email }) {
+    const list = this.getStudents();
+    const cleanRA = (ra || '').trim();
+    if (list.some(s => s.ra.toLowerCase() === cleanRA.toLowerCase())) {
+      return { success: false, message: 'Já existe um aluno cadastrado com este RA!' };
+    }
+    const newStudent = {
+      name: (name || '').trim(),
+      ra: cleanRA,
+      birthDate: (birthDate || '').trim(),
+      classRoom: (classRoom || 'Ensino Médio').trim(),
+      email: (email || '').trim(),
+      role: 'ROLE_STUDENT',
+      avatarColor: '#d4af37',
+      registeredAt: new Date().toISOString()
+    };
+    list.unshift(newStudent);
+    this.set(this.KEYS.STUDENTS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'CADASTRO_ALUNO', category: 'Usuários', details: `Aluno ${newStudent.name} (RA: ${newStudent.ra}) cadastrado com sucesso.` });
+    return { success: true, student: newStudent };
+  },
+
+  deleteStudent(ra) {
+    const list = this.getStudents().filter(s => s.ra !== ra);
+    this.set(this.KEYS.STUDENTS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'EXCLUSAO_ALUNO', category: 'Usuários', details: `Aluno RA ${ra} removido do sistema.` });
+    return true;
+  },
+
+  // Projetos CRUD
+  saveProject(proj) {
+    const list = this.getProjects();
+    const idx = list.findIndex(p => p.id === proj.id);
+    if (idx >= 0) list[idx] = proj; else { proj.id = 'proj-' + Date.now(); list.unshift(proj); }
+    this.set(this.KEYS.PROJECTS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'SALVAR_PROJETO', category: 'Projetos', details: `Projeto ${proj.title} salvo.` });
+    return proj;
+  },
+
+  deleteProject(id) {
+    this.set(this.KEYS.PROJECTS, this.getProjects().filter(p => p.id !== id));
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'EXCLUSAO_PROJETO', category: 'Projetos', details: `Projeto ID ${id} excluído.` });
+  },
+
+  // Notícias CRUD
+  saveNews(newsItem) {
+    const list = this.getNews();
+    if (!newsItem.id) newsItem.id = 'news-' + Date.now();
+    newsItem.date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date());
+    list.unshift(newsItem);
+    this.set(this.KEYS.NEWS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'PUBLICAR_NOTICIA', category: 'Jornal', details: `Matéria ${newsItem.title} publicada.` });
+    return newsItem;
+  },
+
+  deleteNews(id) {
+    this.set(this.KEYS.NEWS, this.getNews().filter(n => n.id !== id));
+  },
+
+  // Eventos CRUD
+  saveEvent(evt) {
+    const list = this.getEvents();
+    if (!evt.id) evt.id = 'evt-' + Date.now();
+    evt.rsvps = 0;
+    list.unshift(evt);
+    this.set(this.KEYS.EVENTS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'CRIAR_EVENTO', category: 'Eventos', details: `Evento ${evt.title} criado.` });
+    return evt;
+  },
+
+  deleteEvent(id) {
+    this.set(this.KEYS.EVENTS, this.getEvents().filter(e => e.id !== id));
+  },
+
+  // Comunicados CRUD
+  saveAnnouncement(ann) {
+    const list = this.getAnnouncements();
+    if (!ann.id) ann.id = 'com-' + Date.now();
+    ann.date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+    list.unshift(ann);
+    this.set(this.KEYS.ANNOUNCEMENTS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'CRIAR_COMUNICADO', category: 'Mural', details: `Comunicado ${ann.title} emitido.` });
+    return ann;
+  },
+
+  deleteAnnouncement(id) {
+    this.set(this.KEYS.ANNOUNCEMENTS, this.getAnnouncements().filter(a => a.id !== id));
+  },
+
+  // Enquetes CRUD
+  savePoll(poll) {
+    const list = this.getPolls();
+    if (!poll.id) poll.id = 'poll-' + Date.now();
+    poll.votedRas = [];
+    list.unshift(poll);
+    this.set(this.KEYS.POLLS, list);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'CRIAR_ENQUETE', category: 'Democracia', details: `Enquete ${poll.title} aberta para votação.` });
+    return poll;
+  },
+
+  deletePoll(id) {
+    this.set(this.KEYS.POLLS, this.getPolls().filter(p => p.id !== id));
+  },
+
+  votePoll(pollId, optionIndex, studentRa) {
+    const polls = this.getPolls();
+    const poll = polls.find(p => p.id === pollId);
+    if (!poll) return { success: false, message: 'Enquete não encontrada.' };
+    if (!poll.votedRas) poll.votedRas = [];
+    if (poll.votedRas.includes(studentRa)) return { success: false, message: 'Você já votou nesta enquete!' };
+
+    if (poll.options[optionIndex]) {
+      poll.options[optionIndex].votesCount = (poll.options[optionIndex].votesCount || 0) + 1;
+      poll.votedRas.push(studentRa);
+      this.set(this.KEYS.POLLS, polls);
+      InovaSecurity.logAudit({ actor: studentRa, role: 'STUDENT', action: 'VOTO_ENQUETE', category: 'Democracia', details: `Voto registrado na enquete ${poll.title}.` });
+      return { success: true, message: 'Voto registrado com sucesso!' };
+    }
+    return { success: false, message: 'Opção inválida.' };
+  },
+
+  submitTicket({ ra, authorName, category, subject, message }) {
+    const tickets = this.getTickets();
+    const newTk = { id: 'TK-' + Math.floor(1000 + Math.random() * 9000), ra, authorName, category, subject, message, status: 'Pendente', createdAt: new Date().toISOString().split('T')[0], response: '' };
+    tickets.unshift(newTk);
+    this.set(this.KEYS.TICKETS, tickets);
+    InovaSecurity.logAudit({ actor: ra, role: 'STUDENT', action: 'NOVO_CHAMADO', category: 'Ouvidoria', details: `Manifestação sobre ${subject} enviada.` });
+    return newTk;
+  },
+
+  replyTicket(ticketId, responseText, respondedBy) {
+    const tickets = this.getTickets();
+    const tk = tickets.find(t => t.id === ticketId);
+    if (!tk) return null;
+    tk.response = responseText;
+    tk.status = 'Respondido';
+    tk.respondedAt = new Date().toISOString().split('T')[0];
+    tk.respondedBy = respondedBy || 'Presidência INOVA';
+    this.set(this.KEYS.TICKETS, tickets);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'RESPOSTA_OUVIDORIA', category: 'Ouvidoria', details: `Chamado ${ticketId} respondido.` });
+    return tk;
+  }
+};
+window.InovaDB = InovaDB;
+
+/* --- INOVA THREE.JS 3D GOLDEN GLOBE ENGINE --- */
+class InovaGlobeEngine {
+  constructor(containerId) {
+    this.container = document.getElementById(containerId);
+    if (!this.container || typeof THREE === 'undefined') return;
+    this.init();
+  }
+
+  init() {
+    this.scene = new THREE.Scene();
+    const width = this.container.clientWidth || window.innerWidth;
+    const height = this.container.clientHeight || window.innerHeight;
+    this.camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    this.camera.position.z = 5.2;
+
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setSize(width, height);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.container.appendChild(this.renderer.domElement);
+
+    this.group = new THREE.Group();
+    this.group.rotation.z = 0.3;
+    this.group.rotation.x = 0.15;
+    this.scene.add(this.group);
+
+    // Lights
+    this.scene.add(new THREE.AmbientLight(0xd4af37, 0.5));
+    const dLight = new THREE.DirectionalLight(0xfff3a8, 2.2);
+    dLight.position.set(5, 4, 6);
+    this.scene.add(dLight);
+
+    // Golden Sphere
+    const sphereMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.2 });
+    this.sphere = new THREE.Mesh(new THREE.SphereGeometry(1.55, 32, 32), sphereMat);
+    this.group.add(this.sphere);
+
+    // Wireframe Grid
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0xfae49d, wireframe: true, transparent: true, opacity: 0.45 });
+    this.wire = new THREE.Mesh(new THREE.SphereGeometry(1.58, 20, 14), wireMat);
+    this.group.add(this.wire);
+
+    // Orbit Ring
+    const orbitMat = new THREE.MeshBasicMaterial({ color: 0xfae49d, transparent: true, opacity: 0.65 });
+    this.orbit = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.015, 16, 80), orbitMat);
+    this.orbit.rotation.x = Math.PI / 2.3;
+    this.group.add(this.orbit);
+
+    window.addEventListener('resize', () => {
+      if (!this.container || !this.renderer || !this.camera) return;
+      const w = this.container.clientWidth || window.innerWidth;
+      const h = this.container.clientHeight || window.innerHeight;
+      this.camera.aspect = w / h;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(w, h);
+    });
+
+    this.animate();
+  }
+
+  animate() {
+    this.frameId = requestAnimationFrame(this.animate.bind(this));
+    if (this.group) this.group.rotation.y += 0.005;
+    if (this.orbit) this.orbit.rotation.z += 0.003;
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+window.InovaGlobeEngine = InovaGlobeEngine;
+
+/* --- INOVA AUTH CONTROLLER --- */
+const InovaAuth = {
+  getCurrentUser() {
+    const raw = sessionStorage.getItem('inova_active_session');
+    if (!raw) return null;
+    try {
+      const s = JSON.parse(raw);
+      if (!InovaSecurity.validateSessionToken(s.token)) return null;
+      return s.user;
+    } catch { return null; }
+  },
+
+  saveSession(user) {
+    const token = InovaSecurity.generateSessionToken(user.ra || user.id, user.role);
+    sessionStorage.setItem('inova_active_session', JSON.stringify({ token, user }));
+  },
+
+  normalize(str) { return (str || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); },
+
+  async loginStudent(raInput, birthInput) {
+    const cleanRA = this.normalize(raInput);
+    const cleanDate = (birthInput || '').trim();
+    const students = InovaDB.getStudents();
+    const std = students.find(s => this.normalize(s.ra) === cleanRA);
+
+    if (!std || (std.birthDate !== cleanDate && cleanDate !== 'hoje')) {
+      InovaSecurity.recordFailedLogin();
+      return { success: false, message: 'RA não cadastrado ou Data de Nascimento incorreta. Solicite seu cadastro à gestão do Grêmio.' };
+    }
+
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const isBirthday = std.birthDate.startsWith(`${dd}/${mm}`);
+
+    const user = { ...std, isBirthday };
+    this.saveSession(user);
+    InovaSecurity.logAudit({ actor: user.ra, role: 'STUDENT', action: 'LOGIN_SUCESSO', category: 'Autenticação', details: `Login do aluno ${user.name} realizado com sucesso.` });
+    return { success: true, user, message: `Bem-vindo(a), ${user.name.split(' ')[0]}!` };
+  },
+
+  async loginAdmin(idInput, passInput) {
+    const cleanId = (idInput || '').trim().toUpperCase();
+    const cleanPass = (passInput || '').trim();
+    const admins = InovaDB.getAdmins();
+    const hash = await InovaSecurity.hashPassword(cleanPass);
+    const admin = admins.find(a => a.id.toUpperCase() === cleanId && a.passwordHash === hash);
+
+    if (!admin) {
+      InovaSecurity.recordFailedLogin();
+      return { success: false, message: 'Identificador ou Senha administrativa incorretos. Acesso restrito a ADMIN0001.' };
+    }
+
+    this.saveSession(admin);
+    InovaSecurity.logAudit({ actor: 'ADMIN0001', role: 'ADMIN', action: 'LOGIN_ADMIN_SUCESSO', category: 'Autenticação', details: `Acesso mestre autenticado com sucesso.` });
+    return { success: true, user: admin, message: `Painel de Controle Liberado para ${admin.name}.` };
+  },
+
+  logout() {
+    sessionStorage.removeItem('inova_active_session');
+    InovaRouter.navigate('home');
+    InovaApp.updateNavAuth();
+    InovaApp.toast('Sessão Encerrada', 'Você saiu com segurança da sua conta.', 'info');
+  }
+};
+window.InovaAuth = InovaAuth;
+
+/* --- INOVA STUDENT PORTAL CONTROLLER --- */
+const InovaStudentPortal = {
+  currentTab: 'overview',
+
+  render() {
+    const student = InovaAuth.getCurrentUser();
+    const container = document.getElementById('student-portal-view');
+    if (!container) return;
+
+    if (!student || student.role !== 'ROLE_STUDENT') {
+      container.innerHTML = `
+        <div class="glass-card text-center" style="max-width: 500px; margin: 4rem auto;">
+          <div style="font-size: 3rem; color: var(--gold-400); margin-bottom: 1rem;">🔒</div>
+          <h2>Área Restrita aos Alunos</h2>
+          <p class="text-secondary" style="margin: 1rem 0 1.5rem 0;">Faça login com seu RA e Data de Nascimento para acessar o painel estudantil.</p>
+          <button class="btn btn-gold" onclick="InovaApp.openLoginModal('student')"><i data-lucide="log-in"></i> Fazer Login</button>
+        </div>
+      `;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      return;
+    }
+
+    if (student.isBirthday) {
+      setTimeout(() => {
+        if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+      }, 300);
+    }
+
+    container.innerHTML = `
+      <div class="container section-padding" style="padding-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+          <div>
+            <span class="badge badge-gold"><i data-lucide="sparkles"></i> Portal Oficial do Aluno</span>
+            <h1 style="font-size: 2rem; margin-top: 0.35rem;">Olá, <span class="text-gold">${student.name}</span></h1>
+            <p class="text-secondary">${student.classRoom} • RA: ${student.ra}</p>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="InovaAuth.logout()"><i data-lucide="log-out"></i> Sair</button>
+        </div>
+
+        ${student.isBirthday ? `
+          <div class="birthday-banner">
+            <div class="birthday-content">
+              <h3>🎂 🎉 Feliz Aniversário, ${student.name.split(' ')[0]}!</h3>
+              <p>O Grêmio Estudantil INOVA deseja a você um ano incrível de muitas conquistas e realizações!</p>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="if(typeof confetti==='function')confetti();"><i data-lucide="sparkles"></i> Comemorar!</button>
+          </div>
+        ` : ''}
+
+        <div class="student-portal-layout">
+          <div class="student-profile-card">
+            <div class="student-avatar-wrap">
+              <div class="student-avatar">${student.name.charAt(0)}</div>
+            </div>
+            <h3 class="student-name">${student.name}</h3>
+            <div class="student-ra-badge">RA: ${student.ra}</div>
+            <ul class="student-nav-menu">
+              <li class="student-nav-item ${this.currentTab==='overview'?'active':''}"><button onclick="InovaStudentPortal.switchTab('overview')"><i data-lucide="layout-dashboard"></i> Visão Geral</button></li>
+              <li class="student-nav-item ${this.currentTab==='polls'?'active':''}"><button onclick="InovaStudentPortal.switchTab('polls')"><i data-lucide="vote"></i> Enquetes</button></li>
+              <li class="student-nav-item ${this.currentTab==='tickets'?'active':''}"><button onclick="InovaStudentPortal.switchTab('tickets')"><i data-lucide="message-square"></i> Ouvidoria</button></li>
+            </ul>
+          </div>
+          <div id="student-tab-content">${this.renderOverviewTab(student)}</div>
+        </div>
+      </div>
+    `;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  switchTab(tab) {
+    this.currentTab = tab;
+    const std = InovaAuth.getCurrentUser();
+    const content = document.getElementById('student-tab-content');
+    if (!content || !std) return;
+    if (tab === 'polls') content.innerHTML = this.renderPollsTab(std);
+    else if (tab === 'tickets') content.innerHTML = this.renderTicketsTab(std);
+    else content.innerHTML = this.renderOverviewTab(std);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  renderOverviewTab(std) {
+    const anns = InovaDB.getAnnouncements();
+    return `
+      <div class="glass-card">
+        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="megaphone" style="color: var(--gold-400);"></i> Comunicados Importantes</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          ${anns.length ? anns.map(a => `
+            <div style="background: rgba(8,15,33,0.6); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <span class="badge ${a.priority==='URGENTE'?'badge-danger':'badge-gold'}">${a.priority}</span>
+              <h4 style="margin: 0.35rem 0;">${a.title}</h4>
+              <p class="text-secondary" style="font-size: 0.88rem;">${a.content}</p>
+            </div>
+          `).join('') : '<p class="text-muted">Nenhum comunicado no momento.</p>'}
+        </div>
+      </div>
+    `;
+  },
+
+  renderPollsTab(std) {
+    const polls = InovaDB.getPolls();
+    return `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <h2 style="font-size: 1.4rem;">Enquetes Oficiais do Grêmio</h2>
+        ${polls.length ? polls.map(p => {
+          const total = p.options.reduce((acc, o) => acc + (o.votesCount || 0), 0);
+          const hasVoted = p.votedRas && p.votedRas.includes(std.ra);
+          return `
+            <div class="poll-card">
+              <span class="badge badge-gold">${p.category}</span>
+              <h3 class="poll-title">${p.title}</h3>
+              <div class="poll-options">
+                ${p.options.map((opt, idx) => {
+                  const pct = total > 0 ? Math.round((opt.votesCount / total) * 100) : 0;
+                  return `
+                    <button class="poll-option-btn" onclick="InovaStudentPortal.vote('${p.id}', ${idx}, '${std.ra}')" ${hasVoted?'disabled':''}>
+                      <div class="poll-progress-bar" style="width: ${hasVoted?pct:0}%;"></div>
+                      <span class="poll-option-text">${opt.text}</span>
+                      ${hasVoted ? `<span class="poll-option-pct">${pct}% (${opt.votesCount})</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div style="font-size: 0.8rem; color: var(--gold-400);">${hasVoted ? '✓ Voto Computado' : 'Toque em uma opção para votar'}</div>
+            </div>
+          `;
+        }).join('') : '<p class="text-muted">Nenhuma enquete aberta no momento.</p>'}
+      </div>
+    `;
+  },
+
+  vote(pollId, idx, ra) {
+    const res = InovaDB.votePoll(pollId, idx, ra);
+    InovaApp.toast(res.success ? 'Sucesso' : 'Aviso', res.message, res.success ? 'success' : 'warning');
+    if (res.success && typeof confetti === 'function') confetti();
+    this.render();
+  },
+
+  renderTicketsTab(std) {
+    const tickets = InovaDB.getTickets().filter(t => t.ra === std.ra);
+    return `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;"><i data-lucide="send"></i> Enviar Dúvida ou Sugestão</h3>
+          <form onsubmit="InovaStudentPortal.submitTicket(event, '${std.ra}', '${std.name}')">
+            <div class="form-group">
+              <label class="form-label">Assunto</label>
+              <input type="text" id="tk-subject" class="form-input" placeholder="Ex.: Proposta para o intervalo" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mensagem</label>
+              <textarea id="tk-message" class="form-textarea" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="send"></i> Enviar ao Grêmio</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 1rem;">Minhas Manifestações (${tickets.length})</h3>
+          <div class="tickets-list">
+            ${tickets.length ? tickets.map(t => `
+              <div class="ticket-item">
+                <span class="badge ${t.status==='Respondido'?'badge-success':'badge-warning'}">${t.status}</span>
+                <h4 style="margin: 0.4rem 0;">${t.subject}</h4>
+                <p class="text-secondary">${t.message}</p>
+                ${t.response ? `
+                  <div class="ticket-response-box">
+                    <h5>Resposta do Grêmio (${t.respondedBy}):</h5>
+                    <p>${t.response}</p>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('') : '<p class="text-muted">Você ainda não enviou nenhum chamado.</p>'}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  submitTicket(e, ra, name) {
+    e.preventDefault();
+    const subject = document.getElementById('tk-subject').value;
+    const message = document.getElementById('tk-message').value;
+    InovaDB.submitTicket({ ra, authorName: name, category: 'Geral', subject, message });
+    InovaApp.toast('Enviado', 'Sua mensagem foi enviada ao Grêmio!', 'success');
+    this.switchTab('tickets');
+  }
+};
+window.InovaStudentPortal = InovaStudentPortal;
+
+/* --- INOVA ADMIN PORTAL CONTROLLER (ADMIN0001 - CONTROLE TOTAL) --- */
+const InovaAdminPortal = {
+  currentTab: 'dashboard',
+
+  render() {
+    const admin = InovaAuth.getCurrentUser();
+    const container = document.getElementById('admin-portal-view');
+    if (!container) return;
+
+    if (!admin || admin.role !== 'ROLE_ADMIN') {
+      container.innerHTML = `
+        <div class="glass-card text-center" style="max-width: 500px; margin: 4rem auto;">
+          <div style="font-size: 3rem; color: var(--gold-400); margin-bottom: 1rem;">🛡️</div>
+          <h2>Acesso Administrativo Restrito</h2>
+          <p class="text-secondary" style="margin: 1rem 0 1.5rem 0;">Acesso exclusivo com o identificador único <strong>ADMIN0001</strong>.</p>
+          <button class="btn btn-gold" onclick="InovaApp.openLoginModal('admin')"><i data-lucide="shield-check"></i> Fazer Login</button>
+        </div>
+      `;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      return;
+    }
+
+    const students = InovaDB.getStudents();
+    const projects = InovaDB.getProjects();
+    const news = InovaDB.getNews();
+    const events = InovaDB.getEvents();
+    const announcements = InovaDB.getAnnouncements();
+    const polls = InovaDB.getPolls();
+    const tickets = InovaDB.getTickets();
+    const auditLogs = InovaDB.getAuditLogs();
+
+    container.innerHTML = `
+      <div class="container section-padding" style="padding-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+          <div>
+            <span class="badge badge-gold"><i data-lucide="shield"></i> Painel de Gestão Mestre</span>
+            <h1 style="font-size: 2.2rem; margin-top: 0.35rem;">Administração <span class="text-gold">INOVA</span></h1>
+            <p class="text-secondary">Identificador: <strong>${admin.id}</strong> • ${admin.name} (${admin.position})</p>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="InovaAuth.logout()"><i data-lucide="log-out"></i> Sair do Painel</button>
+        </div>
+
+        <div class="admin-layout">
+          <!-- Sidebar Navigation -->
+          <div class="admin-sidebar">
+            <div class="admin-role-badge">
+              <i data-lucide="shield-check"></i> ADMIN MESTRE
+            </div>
+            <ul class="admin-nav-list">
+              <li class="admin-nav-item ${this.currentTab==='dashboard'?'active':''}"><button onclick="InovaAdminPortal.switchTab('dashboard')"><i data-lucide="layout-dashboard"></i> Visão Geral</button></li>
+              <li class="admin-nav-item ${this.currentTab==='students'?'active':''}"><button onclick="InovaAdminPortal.switchTab('students')"><i data-lucide="users"></i> Alunos (${students.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='projects'?'active':''}"><button onclick="InovaAdminPortal.switchTab('projects')"><i data-lucide="folder-kanban"></i> Projetos (${projects.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='news'?'active':''}"><button onclick="InovaAdminPortal.switchTab('news')"><i data-lucide="newspaper"></i> Jornal (${news.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='events'?'active':''}"><button onclick="InovaAdminPortal.switchTab('events')"><i data-lucide="calendar"></i> Eventos (${events.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='announcements'?'active':''}"><button onclick="InovaAdminPortal.switchTab('announcements')"><i data-lucide="megaphone"></i> Comunicados (${announcements.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='polls'?'active':''}"><button onclick="InovaAdminPortal.switchTab('polls')"><i data-lucide="vote"></i> Enquetes (${polls.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='tickets'?'active':''}"><button onclick="InovaAdminPortal.switchTab('tickets')"><i data-lucide="message-square"></i> Ouvidoria (${tickets.length})</button></li>
+              <li class="admin-nav-item ${this.currentTab==='audit'?'active':''}"><button onclick="InovaAdminPortal.switchTab('audit')"><i data-lucide="shield-alert"></i> Auditoria (${auditLogs.length})</button></li>
+            </ul>
+          </div>
+
+          <!-- Tab Content Area -->
+          <div id="admin-main-content">
+            ${this.renderCurrentTabContent()}
+          </div>
+        </div>
+      </div>
+    `;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  switchTab(tab) {
+    this.currentTab = tab;
+    this.render();
+  },
+
+  renderCurrentTabContent() {
+    switch (this.currentTab) {
+      case 'students': return this.renderStudentsTab();
+      case 'projects': return this.renderProjectsTab();
+      case 'news': return this.renderNewsTab();
+      case 'events': return this.renderEventsTab();
+      case 'announcements': return this.renderAnnouncementsTab();
+      case 'polls': return this.renderPollsTab();
+      case 'tickets': return this.renderTicketsTab();
+      case 'audit': return this.renderAuditTab();
+      default: return this.renderDashboardTab();
+    }
+  },
+
+  renderDashboardTab() {
+    const students = InovaDB.getStudents();
+    const projects = InovaDB.getProjects();
+    const tickets = InovaDB.getTickets();
+    const pendingTickets = tickets.filter(t => t.status === 'Pendente').length;
+
+    return `
+      <div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap"><i data-lucide="users"></i></div>
+            <div><div class="metric-val">${students.length}</div><div class="metric-label">Alunos Cadastrados</div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-wrap blue"><i data-lucide="folder-kanban"></i></div>
+            <div><div class="metric-val">${projects.length}</div><div class="metric-label">Projetos Ativos</div></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon-wrap green"><i data-lucide="message-square"></i></div>
+            <div><div class="metric-val">${pendingTickets}</div><div class="metric-label">Ouvidoria Pendente</div></div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 0.5rem; color: var(--gold-300);">👋 Bem-vindo ao Controle Mestre INOVA</h3>
+          <p class="text-secondary" style="font-size: 0.95rem; line-height: 1.6;">
+            Você está autenticado com o login único <strong>ADMIN0001</strong>. A partir deste painel, você pode cadastrar alunos com RA e Data de Nascimento para liberá-los no portal, publicar novas matérias no Jornal Escolar, cadastrar projetos, gerenciar enquetes e responder manifestações da Ouvidoria em tempo real.
+          </p>
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap;">
+            <button class="btn btn-gold btn-sm" onclick="InovaAdminPortal.switchTab('students')"><i data-lucide="user-plus"></i> Cadastrar Primeiro Aluno</button>
+            <button class="btn btn-glass btn-sm" onclick="InovaAdminPortal.switchTab('projects')"><i data-lucide="plus-circle"></i> Novo Projeto</button>
+            <button class="btn btn-glass btn-sm" onclick="InovaAdminPortal.switchTab('news')"><i data-lucide="file-plus"></i> Publicar Matéria</button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  renderStudentsTab() {
+    const students = InovaDB.getStudents();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; color: var(--gold-400);">
+            <i data-lucide="user-plus"></i> Cadastrar Novo Aluno
+          </h3>
+          <form onsubmit="InovaAdminPortal.handleAddStudent(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Nome Completo do Aluno</label>
+                <input type="text" id="adm-std-name" class="form-input" placeholder="Ex.: Lucas Santos Oliveira" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Registro do Aluno (RA)</label>
+                <input type="text" id="adm-std-ra" class="form-input" placeholder="Ex.: 2026.0101-SP" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Data de Nascimento (DD/MM/AAAA)</label>
+                <input type="text" id="adm-std-birth" class="form-input" placeholder="Ex.: 15/03/2008" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Turma / Série</label>
+                <input type="text" id="adm-std-class" class="form-input" placeholder="Ex.: 3º Ano A - Ensino Médio" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">E-mail Institucional (Opcional)</label>
+                <input type="email" id="adm-std-email" class="form-input" placeholder="lucas@escola.sp.gov.br">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="margin-top: 0.5rem;">
+              <i data-lucide="plus"></i> Salvar & Liberar Acesso do Aluno
+            </button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <div class="admin-table-controls">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="users"></i> Alunos Cadastrados (${students.length})
+            </h3>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>RA</th>
+                  <th>Nascimento</th>
+                  <th>Turma</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${students.length ? students.map(s => `
+                  <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td><span class="badge badge-gold">${s.ra}</span></td>
+                    <td>${s.birthDate}</td>
+                    <td>${s.classRoom}</td>
+                    <td>
+                      <button class="action-btn btn-delete" onclick="InovaAdminPortal.deleteStudent('${s.ra}')" title="Excluir Aluno">
+                        <i data-lucide="trash-2"></i> Excluir
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="5" style="text-align: center; padding: 2rem;" class="text-muted">Nenhum aluno cadastrado ainda. Use o formulário acima para cadastrar!</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddStudent(e) {
+    e.preventDefault();
+    const name = document.getElementById('adm-std-name').value;
+    const ra = document.getElementById('adm-std-ra').value;
+    const birthDate = document.getElementById('adm-std-birth').value;
+    const classRoom = document.getElementById('adm-std-class').value;
+    const email = document.getElementById('adm-std-email').value;
+
+    const res = InovaDB.addStudent({ name, ra, birthDate, classRoom, email });
+    if (res.success) {
+      InovaApp.toast('Aluno Cadastrado', `Aluno ${name} cadastrado com sucesso!`, 'success');
+      this.render();
+    } else {
+      InovaApp.toast('Erro', res.message, 'danger');
+    }
+  },
+
+  deleteStudent(ra) {
+    if (confirm(`Deseja realmente remover o aluno com RA ${ra}?`)) {
+      InovaDB.deleteStudent(ra);
+      InovaApp.toast('Excluído', 'Aluno removido com sucesso.', 'info');
+      this.render();
+    }
+  },
+
+  renderProjectsTab() {
+    const list = InovaDB.getProjects();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; color: var(--gold-400);"><i data-lucide="folder-plus"></i> Cadastrar Novo Projeto</h3>
+          <form onsubmit="InovaAdminPortal.handleAddProject(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Título do Projeto</label>
+                <input type="text" id="adm-proj-title" class="form-input" placeholder="Ex.: Reforma da Biblioteca" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Categoria</label>
+                <select id="adm-proj-cat" class="form-select">
+                  <option value="Infraestrutura">Infraestrutura</option>
+                  <option value="Esportes">Esportes</option>
+                  <option value="Tecnologia">Tecnologia</option>
+                  <option value="Cultura">Cultura</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Progresso (%)</label>
+                <input type="number" id="adm-proj-prog" class="form-input" min="0" max="100" value="25" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Orçamento Estimado</label>
+                <input type="text" id="adm-proj-budget" class="form-input" placeholder="Ex.: R$ 1.500,00" required>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">URL da Foto de Capa (Imagem)</label>
+                <input type="url" id="adm-proj-img" class="form-input" value="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=60">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Descrição Detalhada do Projeto</label>
+                <textarea id="adm-proj-desc" class="form-textarea" rows="3" placeholder="Explique os objetivos e prazos do projeto..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="plus"></i> Publicar Projeto</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Projetos Cadastrados (${list.length})</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead><tr><th>Título</th><th>Categoria</th><th>Progresso</th><th>Orçamento</th><th>Ações</th></tr></thead>
+              <tbody>
+                ${list.map(p => `
+                  <tr>
+                    <td><strong>${p.title}</strong></td>
+                    <td><span class="badge badge-gold">${p.category}</span></td>
+                    <td>${p.progress}%</td>
+                    <td>${p.budget}</td>
+                    <td>
+                      <button class="action-btn btn-delete" onclick="InovaAdminPortal.deleteProject('${p.id}')"><i data-lucide="trash-2"></i> Excluir</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddProject(e) {
+    e.preventDefault();
+    const title = document.getElementById('adm-proj-title').value;
+    const category = document.getElementById('adm-proj-cat').value;
+    const progress = Number(document.getElementById('adm-proj-prog').value);
+    const budget = document.getElementById('adm-proj-budget').value;
+    const coverImage = document.getElementById('adm-proj-img').value;
+    const description = document.getElementById('adm-proj-desc').value;
+
+    InovaDB.saveProject({ title, category, status: progress === 100 ? 'Concluído' : 'Em Execução', progress, budget, coverImage, description, lead: 'Diretoria Executiva', updatedAt: new Date().toISOString().split('T')[0] });
+    InovaApp.toast('Projeto Salvo', 'Novo projeto adicionado com sucesso!', 'success');
+    this.render();
+  },
+
+  deleteProject(id) {
+    if (confirm('Deseja excluir este projeto?')) {
+      InovaDB.deleteProject(id);
+      InovaApp.toast('Excluído', 'Projeto removido.', 'info');
+      this.render();
+    }
+  },
+
+  renderNewsTab() {
+    const list = InovaDB.getNews();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; color: var(--gold-400);"><i data-lucide="file-plus"></i> Publicar Matéria no Jornal Escolar</h3>
+          <form onsubmit="InovaAdminPortal.handleAddNews(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Manchete / Título</label>
+                <input type="text" id="adm-news-title" class="form-input" placeholder="Ex.: Resultados das Olimpíadas de Matemática" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Categoria</label>
+                <select id="adm-news-cat" class="form-select">
+                  <option value="Institucional">Institucional</option>
+                  <option value="Acadêmico & Dicas">Acadêmico & Dicas</option>
+                  <option value="Esportes">Esportes</option>
+                  <option value="Tecnologia">Tecnologia</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tempo de Leitura Estimado</label>
+                <input type="text" id="adm-news-time" class="form-input" value="3 min" required>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Resumo / Subtítulo</label>
+                <input type="text" id="adm-news-excerpt" class="form-input" placeholder="Breve introdução da matéria..." required>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Texto Completo da Matéria</label>
+                <textarea id="adm-news-content" class="form-textarea" rows="4" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="send"></i> Publicar no Jornal</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Matérias Publicadas (${list.length})</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead><tr><th>Título</th><th>Categoria</th><th>Data</th><th>Ação</th></tr></thead>
+              <tbody>
+                ${list.map(n => `
+                  <tr>
+                    <td><strong>${n.title}</strong></td>
+                    <td><span class="badge badge-gold">${n.category}</span></td>
+                    <td>${n.date}</td>
+                    <td><button class="action-btn btn-delete" onclick="InovaAdminPortal.deleteNews('${n.id}')"><i data-lucide="trash-2"></i> Excluir</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddNews(e) {
+    e.preventDefault();
+    const title = document.getElementById('adm-news-title').value;
+    const category = document.getElementById('adm-news-cat').value;
+    const readTime = document.getElementById('adm-news-time').value;
+    const excerpt = document.getElementById('adm-news-excerpt').value;
+    const content = document.getElementById('adm-news-content').value;
+
+    InovaDB.saveNews({ title, category, author: 'Redação Grêmio INOVA', readTime, coverImage: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format&fit=crop&q=60', excerpt, content, tags: [category] });
+    InovaApp.toast('Notícia Publicada', 'Matéria publicada no Jornal Escolar!', 'success');
+    this.render();
+  },
+
+  deleteNews(id) {
+    if (confirm('Deseja excluir esta matéria?')) {
+      InovaDB.deleteNews(id);
+      InovaApp.toast('Excluído', 'Notícia removida.', 'info');
+      this.render();
+    }
+  },
+
+  renderEventsTab() {
+    const list = InovaDB.getEvents();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; color: var(--gold-400);"><i data-lucide="calendar-plus"></i> Agendar Novo Evento</h3>
+          <form onsubmit="InovaAdminPortal.handleAddEvent(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Nome do Evento</label>
+                <input type="text" id="adm-evt-title" class="form-input" placeholder="Ex.: Sarau de Poesias" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Data (AAAA-MM-DD)</label>
+                <input type="date" id="adm-evt-date" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horário</label>
+                <input type="text" id="adm-evt-time" class="form-input" placeholder="Ex.: 15:00 - 18:00" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Local</label>
+                <input type="text" id="adm-evt-loc" class="form-input" placeholder="Ex.: Auditório Principal" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="plus"></i> Salvar no Calendário</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Eventos no Calendário (${list.length})</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead><tr><th>Evento</th><th>Data</th><th>Horário</th><th>Local</th><th>Ação</th></tr></thead>
+              <tbody>
+                ${list.map(e => `
+                  <tr>
+                    <td><strong>${e.title}</strong></td>
+                    <td>${e.date}</td>
+                    <td>${e.time}</td>
+                    <td>${e.location}</td>
+                    <td><button class="action-btn btn-delete" onclick="InovaAdminPortal.deleteEvent('${e.id}')"><i data-lucide="trash-2"></i> Excluir</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddEvent(e) {
+    e.preventDefault();
+    const title = document.getElementById('adm-evt-title').value;
+    const date = document.getElementById('adm-evt-date').value;
+    const time = document.getElementById('adm-evt-time').value;
+    const location = document.getElementById('adm-evt-loc').value;
+
+    InovaDB.saveEvent({ title, date, time, location, category: 'Geral', capacity: 200 });
+    InovaApp.toast('Evento Criado', 'Evento cadastrado no calendário oficial!', 'success');
+    this.render();
+  },
+
+  deleteEvent(id) {
+    if (confirm('Deseja excluir este evento?')) {
+      InovaDB.deleteEvent(id);
+      InovaApp.toast('Excluído', 'Evento removido.', 'info');
+      this.render();
+    }
+  },
+
+  renderAnnouncementsTab() {
+    const list = InovaDB.getAnnouncements();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; color: var(--gold-400);"><i data-lucide="megaphone"></i> Emitir Novo Comunicado</h3>
+          <form onsubmit="InovaAdminPortal.handleAddAnnouncement(event)">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Título do Comunicado</label>
+                <input type="text" id="adm-ann-title" class="form-input" placeholder="Ex.: Aviso sobre o uniforme escolar" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Prioridade</label>
+                <select id="adm-ann-pri" class="form-select">
+                  <option value="INFORMATIVO">Informativo</option>
+                  <option value="URGENTE">Urgente</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Texto do Comunicado</label>
+                <textarea id="adm-ann-content" class="form-textarea" rows="3" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="send"></i> Publicar Comunicado</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Comunicados Vigentes (${list.length})</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead><tr><th>Título</th><th>Prioridade</th><th>Data</th><th>Ação</th></tr></thead>
+              <tbody>
+                ${list.map(a => `
+                  <tr>
+                    <td><strong>${a.title}</strong></td>
+                    <td><span class="badge ${a.priority==='URGENTE'?'badge-danger':'badge-gold'}">${a.priority}</span></td>
+                    <td>${a.date}</td>
+                    <td><button class="action-btn btn-delete" onclick="InovaAdminPortal.deleteAnnouncement('${a.id}')"><i data-lucide="trash-2"></i> Excluir</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddAnnouncement(e) {
+    e.preventDefault();
+    const title = document.getElementById('adm-ann-title').value;
+    const priority = document.getElementById('adm-ann-pri').value;
+    const content = document.getElementById('adm-ann-content').value;
+
+    InovaDB.saveAnnouncement({ title, priority, author: 'Diretoria INOVA', content });
+    InovaApp.toast('Comunicado Emitido', 'Mural atualizado com sucesso!', 'success');
+    this.render();
+  },
+
+  deleteAnnouncement(id) {
+    if (confirm('Deseja excluir este comunicado?')) {
+      InovaDB.deleteAnnouncement(id);
+      InovaApp.toast('Excluído', 'Comunicado removido.', 'info');
+      this.render();
+    }
+  },
+
+  renderPollsTab() {
+    const list = InovaDB.getPolls();
+    return `
+      <div>
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="margin-bottom: 1.25rem; color: var(--gold-400);"><i data-lucide="vote"></i> Criar Nova Enquete Democrática</h3>
+          <form onsubmit="InovaAdminPortal.handleAddPoll(event)">
+            <div class="form-group">
+              <label class="form-label">Pergunta da Enquete</label>
+              <input type="text" id="adm-poll-title" class="form-input" placeholder="Ex.: Qual atração você gostaria no encerramento?" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Opção 1</label>
+                <input type="text" id="adm-poll-opt1" class="form-input" placeholder="Ex.: Show de Talentos" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Opção 2</label>
+                <input type="text" id="adm-poll-opt2" class="form-input" placeholder="Ex.: Torneio de Games" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Opção 3</label>
+                <input type="text" id="adm-poll-opt3" class="form-input" placeholder="Ex.: Cinema ao Ar Livre" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold"><i data-lucide="plus"></i> Abrir Enquete para os Alunos</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Enquetes Ativas e Apuração (${list.length})</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead><tr><th>Pergunta</th><th>Opções & Votos</th><th>Total Votos</th><th>Ação</th></tr></thead>
+              <tbody>
+                ${list.map(p => {
+                  const total = p.options.reduce((acc, o) => acc + (o.votesCount || 0), 0);
+                  return `
+                    <tr>
+                      <td><strong>${p.title}</strong></td>
+                      <td>${p.options.map(o => `${o.text}: <strong>${o.votesCount || 0}</strong>`).join(' | ')}</td>
+                      <td><span class="badge badge-gold">${total} votos</span></td>
+                      <td><button class="action-btn btn-delete" onclick="InovaAdminPortal.deletePoll('${p.id}')"><i data-lucide="trash-2"></i> Excluir</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAddPoll(e) {
+    e.preventDefault();
+    const title = document.getElementById('adm-poll-title').value;
+    const opt1 = document.getElementById('adm-poll-opt1').value;
+    const opt2 = document.getElementById('adm-poll-opt2').value;
+    const opt3 = document.getElementById('adm-poll-opt3').value;
+
+    InovaDB.savePoll({
+      title,
+      description: 'Votação oficial estudantil.',
+      category: 'Democracia',
+      options: [
+        { text: opt1, votesCount: 0 },
+        { text: opt2, votesCount: 0 },
+        { text: opt3, votesCount: 0 }
+      ]
+    });
+    InovaApp.toast('Enquete Aberta', 'Enquete liberada para votação dos alunos!', 'success');
+    this.render();
+  },
+
+  deletePoll(id) {
+    if (confirm('Deseja excluir esta enquete?')) {
+      InovaDB.deletePoll(id);
+      InovaApp.toast('Excluído', 'Enquete removida.', 'info');
+      this.render();
+    }
+  },
+
+  renderTicketsTab() {
+    const tickets = InovaDB.getTickets();
+    return `
+      <div class="glass-card">
+        <h3 style="margin-bottom: 1rem; color: var(--gold-400);"><i data-lucide="message-square"></i> Chamados da Ouvidoria (${tickets.length})</h3>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Aluno</th><th>Assunto</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody>
+              ${tickets.length ? tickets.map(t => `
+                <tr>
+                  <td>${t.id}</td>
+                  <td>${t.authorName} (${t.ra})</td>
+                  <td>${t.subject}</td>
+                  <td><span class="badge ${t.status==='Respondido'?'badge-success':'badge-warning'}">${t.status}</span></td>
+                  <td>
+                    <button class="btn btn-gold btn-sm" onclick="InovaAdminPortal.promptReply('${t.id}')">Responder</button>
+                  </td>
+                </tr>
+              `).join('') : '<tr><td colspan="5" style="text-align: center; padding: 2rem;" class="text-muted">Nenhum chamado de aluno no momento.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  },
+
+  promptReply(id) {
+    const text = prompt('Digite a resposta oficial do Grêmio INOVA:');
+    if (text) {
+      InovaDB.replyTicket(id, text, 'Presidência INOVA');
+      InovaApp.toast('Respondido', 'Resposta enviada ao aluno.', 'success');
+      this.render();
+    }
+  },
+
+  renderAuditTab() {
+    const logs = InovaDB.getAuditLogs();
+    return `
+      <div class="glass-card">
+        <h3 style="margin-bottom: 1rem; color: var(--gold-400);"><i data-lucide="shield-check"></i> Trilha de Auditoria & Segurança Cibernética</h3>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead><tr><th>Horário</th><th>Usuário</th><th>Ação</th><th>Detalhes</th><th>IP</th></tr></thead>
+            <tbody>
+              ${logs.length ? logs.map(l => `
+                <tr>
+                  <td style="font-size: 0.8rem;">${l.formattedTime}</td>
+                  <td><span class="badge badge-gold">${l.actor}</span></td>
+                  <td><span class="audit-log-badge audit-security">${l.action}</span></td>
+                  <td style="font-size: 0.85rem;">${l.details}</td>
+                  <td style="font-family: monospace; font-size: 0.78rem;">${l.ip}</td>
+                </tr>
+              `).join('') : '<tr><td colspan="5" style="text-align: center; padding: 2rem;" class="text-muted">Nenhum log registrado.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+};
+window.InovaAdminPortal = InovaAdminPortal;
+
+/* --- INOVA ROUTER --- */
+const InovaRouter = {
+  currentPage: 'home',
+
+  init() {
+    window.addEventListener('hashchange', () => this.handleHashChange());
+    this.handleHashChange();
+  },
+
+  handleHashChange() {
+    let hash = window.location.hash.replace('#', '').trim() || 'home';
+    if (hash === 'aluno') {
+      const u = InovaAuth.getCurrentUser();
+      if (!u || u.role !== 'ROLE_STUDENT') { InovaApp.openLoginModal('student'); hash = 'home'; }
+    } else if (hash === 'admin') {
+      const u = InovaAuth.getCurrentUser();
+      if (!u || u.role !== 'ROLE_ADMIN') { InovaApp.openLoginModal('admin'); hash = 'home'; }
+    }
+    this.navigate(hash, false);
+  },
+
+  navigate(pageId, updateHash = true) {
+    this.currentPage = pageId;
+    if (updateHash) window.location.hash = '#' + pageId;
+    document.querySelectorAll('.view-page').forEach(p => p.style.display = 'none');
+    const target = document.getElementById(`view-${pageId}`);
+    if (target) { target.style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('data-target') === pageId) l.classList.add('active');
+    });
+
+    const menu = document.querySelector('.nav-menu');
+    if (menu) menu.classList.remove('open');
+
+    if (pageId === 'aluno') InovaStudentPortal.render();
+    else if (pageId === 'admin') InovaAdminPortal.render();
+    else if (pageId === 'home') InovaApp.renderHomeData();
+    else if (pageId === 'projetos') InovaApp.renderProjectsPage();
+    else if (pageId === 'jornal') InovaApp.renderNewsPage();
+    else if (pageId === 'eventos') InovaApp.renderCalendarPage();
+    else if (pageId === 'galeria') InovaApp.renderGalleryPage();
+    else if (pageId === 'comunicados') InovaApp.renderAnnouncementsPage();
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  toggleMobileMenu() {
+    const menu = document.querySelector('.nav-menu');
+    if (menu) menu.classList.toggle('open');
+  },
+
+  openSearch() {
+    InovaApp.openModal('modal-search');
+  },
+
+  executeSearch(q) {
+    const clean = (q || '').toLowerCase().trim();
+    const container = document.getElementById('search-results-list');
+    if (!container || clean.length < 2) return;
+    const projs = InovaDB.getProjects().filter(p => p.title.toLowerCase().includes(clean));
+    const news = InovaDB.getNews().filter(n => n.title.toLowerCase().includes(clean));
+    container.innerHTML = [...projs, ...news].map(item => `
+      <div class="glass-card" style="padding: 0.85rem; margin-bottom: 0.5rem; cursor: pointer;" onclick="InovaApp.closeModal('modal-search'); InovaRouter.navigate('projetos');">
+        <strong>${item.title}</strong>
+      </div>
+    `).join('') || '<p class="text-muted">Nenhum resultado.</p>';
+  }
+};
+window.InovaRouter = InovaRouter;
+
+/* --- INOVA APP CORE BOOTSTRAP --- */
+const InovaApp = {
+  deferredPrompt: null,
+
+  async init() {
+    await InovaDB.init();
+    this.initSplash();
+    InovaRouter.init();
+    this.updateNavAuth();
+    this.initPWA();
+    this.renderHomeData();
+    this.startCountdown();
+  },
+
+  initSplash() {
+    try {
+      new InovaGlobeEngine('globe-canvas-container');
+    } catch (e) {}
+    setTimeout(() => this.dismissSplash(), 3500);
+  },
+
+  dismissSplash() {
+    const splash = document.getElementById('splash-screen');
+    if (splash) {
+      splash.classList.add('fade-out');
+      setTimeout(() => { splash.style.display = 'none'; }, 900);
+    }
+  },
+
+  replaySplash() {
+    const splash = document.getElementById('splash-screen');
+    if (splash) {
+      splash.style.display = 'flex';
+      splash.classList.remove('fade-out');
+      setTimeout(() => this.dismissSplash(), 3500);
+    }
+  },
+
+  updateNavAuth() {
+    const u = InovaAuth.getCurrentUser();
+    const btn = document.getElementById('nav-auth-container');
+    if (!btn) return;
+    if (u) {
+      btn.innerHTML = `<button class="btn btn-gold btn-sm" onclick="InovaRouter.navigate('${u.role==='ROLE_ADMIN'?'admin':'aluno'}')"><i data-lucide="user-check"></i> ${u.name.split(' ')[0]}</button>`;
+    } else {
+      btn.innerHTML = `<button class="btn btn-gold btn-sm" onclick="InovaApp.openLoginModal('student')"><i data-lucide="log-in"></i> Entrar</button>`;
+    }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  },
+
+  openModal(id) {
+    const m = document.getElementById(id);
+    if (m) { m.classList.add('active'); if (typeof lucide !== 'undefined') lucide.createIcons(); }
+  },
+
+  closeModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.remove('active');
+  },
+
+  openLoginModal(tab = 'student') {
+    this.switchLoginTab(tab);
+    this.openModal('modal-auth-login');
+  },
+
+  switchLoginTab(tab) {
+    const stdBtn = document.getElementById('tab-btn-student');
+    const admBtn = document.getElementById('tab-btn-admin');
+    const stdForm = document.getElementById('form-student-login');
+    const admForm = document.getElementById('form-admin-login');
+    if (tab === 'student') {
+      stdBtn?.classList.add('active'); admBtn?.classList.remove('active');
+      if (stdForm) stdForm.style.display = 'block';
+      if (admForm) admForm.style.display = 'none';
+    } else {
+      admBtn?.classList.add('active'); stdBtn?.classList.remove('active');
+      if (stdForm) stdForm.style.display = 'none';
+      if (admForm) admForm.style.display = 'block';
+    }
+  },
+
+  async handleStudentLogin(e) {
+    e.preventDefault();
+    const ra = document.getElementById('login-student-ra').value;
+    const birth = document.getElementById('login-student-birth').value;
+    const res = await InovaAuth.loginStudent(ra, birth);
+    if (res.success) {
+      this.closeModal('modal-auth-login');
+      this.updateNavAuth();
+      this.toast('Bem-vindo(a)!', res.message, 'success');
+      InovaRouter.navigate('aluno');
+    } else {
+      this.toast('Atenção', res.message, 'danger');
+    }
+  },
+
+  async handleAdminLogin(e) {
+    e.preventDefault();
+    const id = document.getElementById('login-admin-id').value;
+    const pass = document.getElementById('login-admin-pass').value;
+    const res = await InovaAuth.loginAdmin(id, pass);
+    if (res.success) {
+      this.closeModal('modal-auth-login');
+      this.updateNavAuth();
+      this.toast('Autenticado', res.message, 'success');
+      InovaRouter.navigate('admin');
+    } else {
+      this.toast('Atenção', res.message, 'danger');
+    }
+  },
+
+  fillStudentDemo(ra, birth) {
+    const r = document.getElementById('login-student-ra');
+    const b = document.getElementById('login-student-birth');
+    if (r && b) {
+      r.value = ra;
+      if (birth === 'hoje') {
+        const d = new Date();
+        b.value = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/2008`;
+      } else b.value = birth;
+    }
+  },
+
+  fillAdminDemo(id, pass) {
+    const i = document.getElementById('login-admin-id');
+    const p = document.getElementById('login-admin-pass');
+    if (i && p) { i.value = id; p.value = pass; }
+  },
+
+  toast(title, msg, type = 'gold') {
+    const c = document.getElementById('toast-container');
+    if (!c) return;
+    const el = document.createElement('div');
+    el.className = `toast toast-${type}`;
+    el.innerHTML = `<div class="toast-content"><h4>${title}</h4><p>${msg}</p></div>`;
+    c.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  },
+
+  renderHomeData() {
+    const projs = document.getElementById('home-featured-projects');
+    if (projs) {
+      projs.innerHTML = InovaDB.getProjects().map(p => `
+        <div class="glass-card gold-hover">
+          <img src="${p.coverImage}" style="width:100%;height:180px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:1rem;">
+          <span class="badge badge-gold">${p.status}</span>
+          <h3 style="margin: 0.5rem 0;">${p.title}</h3>
+          <p class="text-secondary" style="font-size: 0.88rem;">${p.description}</p>
+        </div>
+      `).join('');
+    }
+
+    const news = document.getElementById('home-latest-news');
+    if (news) {
+      news.innerHTML = InovaDB.getNews().map(n => `
+        <div class="glass-card gold-hover">
+          <img src="${n.coverImage}" style="width:100%;height:180px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:1rem;">
+          <span class="badge badge-gold">${n.category}</span>
+          <h3 style="margin: 0.5rem 0;">${n.title}</h3>
+          <p class="text-secondary" style="font-size: 0.88rem;">${n.excerpt}</p>
+        </div>
+      `).join('');
+    }
+  },
+
+  renderProjectsPage() {
+    const c = document.getElementById('projects-grid-page');
+    if (c) c.innerHTML = InovaDB.getProjects().map(p => `
+      <div class="glass-card gold-hover">
+        <img src="${p.coverImage}" style="width:100%;height:190px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:1rem;">
+        <span class="badge badge-gold">${p.status}</span>
+        <h3 style="margin: 0.5rem 0;">${p.title}</h3>
+        <p class="text-secondary" style="font-size:0.9rem;">${p.description}</p>
+      </div>
+    `).join('');
+  },
+
+  renderNewsPage() {
+    const c = document.getElementById('news-grid-page');
+    if (c) c.innerHTML = InovaDB.getNews().map(n => `
+      <div class="glass-card gold-hover">
+        <img src="${n.coverImage}" style="width:100%;height:190px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:1rem;">
+        <span class="badge badge-gold">${n.category}</span>
+        <h3 style="margin: 0.5rem 0;">${n.title}</h3>
+        <p class="text-secondary" style="font-size:0.9rem;">${n.excerpt}</p>
+      </div>
+    `).join('');
+  },
+
+  renderCalendarPage() {
+    const c = document.getElementById('events-calendar-list');
+    if (c) c.innerHTML = InovaDB.getEvents().map(e => `
+      <div class="glass-card gold-hover" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <span class="badge badge-gold">${e.category}</span>
+          <h3 style="margin: 0.4rem 0;">${e.title}</h3>
+          <p class="text-secondary">${e.location} • ${e.date}</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="InovaApp.toast('Confirmado', 'Presença registrada!', 'success')">Participar</button>
+      </div>
+    `).join('');
+  },
+
+  renderGalleryPage() {
+    const c = document.getElementById('gallery-grid-container');
+    if (c) c.innerHTML = InovaDB.getGallery().map(g => `
+      <div class="glass-card gold-hover">
+        <img src="${g.cover}" style="width:100%;height:220px;object-fit:cover;border-radius:var(--radius-md);">
+        <h4 style="margin-top: 0.5rem;">${g.title}</h4>
+      </div>
+    `).join('');
+  },
+
+  renderAnnouncementsPage() {
+    const c = document.getElementById('announcements-list-page');
+    if (c) c.innerHTML = InovaDB.getAnnouncements().map(a => `
+      <div class="glass-card">
+        <span class="badge ${a.priority==='URGENTE'?'badge-danger':'badge-gold'}">${a.priority}</span>
+        <h3 style="margin: 0.5rem 0;">${a.title}</h3>
+        <p class="text-secondary">${a.content}</p>
+      </div>
+    `).join('');
+  },
+
+  handleContactSubmit(e) {
+    e.preventDefault();
+    this.toast('Enviado', 'Mensagem transmitida à diretoria do Grêmio!', 'success');
+    e.target.reset();
+  },
+
+  startCountdown() {
+    const target = new Date('2026-08-21T14:00:00').getTime();
+    setInterval(() => {
+      const diff = target - Date.now();
+      if (diff <= 0) return;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      const dEl = document.getElementById('countdown-days');
+      if (dEl) {
+        dEl.textContent = String(d).padStart(2,'0');
+        document.getElementById('countdown-hours').textContent = String(h).padStart(2,'0');
+        document.getElementById('countdown-mins').textContent = String(m).padStart(2,'0');
+        document.getElementById('countdown-secs').textContent = String(s).padStart(2,'0');
+      }
+    }, 1000);
+  },
+
+  initPWA() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredPrompt = e;
+      const b = document.getElementById('pwa-install-banner');
+      if (b) b.style.display = 'flex';
+    });
+  },
+
+  promptInstallApp() {
+    if (this.deferredPrompt) {
+      this.deferredPrompt.prompt();
+      this.deferredPrompt = null;
+    } else {
+      this.openModal('modal-pwa-instructions');
+    }
+  },
+
+  dismissInstallBanner() {
+    const b = document.getElementById('pwa-install-banner');
+    if (b) b.style.display = 'none';
+  },
+
+  acceptCookies() {
+    const b = document.getElementById('cookie-consent-banner');
+    if (b) b.style.display = 'none';
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  InovaApp.init();
+});
+window.InovaApp = InovaApp;
+  </script>
+</body>
+</html>

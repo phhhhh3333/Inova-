@@ -1,0 +1,235 @@
+/* ==========================================================================
+   INOVA - SPLASH SCREEN CSS
+   Cinematic 3D Golden Globe & Luminescence Intro
+   ========================================================================== */
+
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #03060f;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.07) 0%, transparent 65%),
+    radial-gradient(circle at 50% 100%, rgba(5, 10, 25, 0.9) 0%, #02040a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1s cubic-bezier(0.7, 0, 0.3, 1), visibility 1s ease;
+}
+
+#splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Three.js 3D Canvas Container */
+#globe-canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#globe-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Radial Golden Glow & Aura */
+.splash-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(243, 198, 66, 0.22) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 2;
+  opacity: 0;
+  animation: auraPulse 4s ease-in-out infinite 0.5s forwards;
+  pointer-events: none;
+}
+
+@keyframes auraPulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+  40% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.9; }
+  70% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.85; }
+}
+
+/* Foreground Typography */
+.splash-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 1.5rem;
+  margin-top: 240px;
+}
+
+.splash-title-wrap {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  animation: titleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  background: linear-gradient(135deg, #ffffff 0%, #fae49d 30%, #f3c642 60%, #d4af37 85%, #aa8222 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(243, 198, 66, 0.7));
+  margin: 0;
+  line-height: 1;
+  position: relative;
+}
+
+.splash-title::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: titleGlint 3s infinite 2.4s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes titleGlint {
+  0% { transform: translateX(-100%); opacity: 0; }
+  30% { opacity: 0.8; }
+  60%, 100% { transform: translateX(100%); opacity: 0; }
+}
+
+.splash-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: subReveal 1s ease 1.7s forwards;
+}
+
+.splash-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-400);
+  text-transform: uppercase;
+  margin-top: 0.85rem;
+  opacity: 0;
+  animation: subReveal 0.8s ease 2.1s forwards;
+}
+
+.splash-motto-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 8px var(--gold-400);
+}
+
+@keyframes titleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes subReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress bar at the bottom */
+.splash-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 12px var(--gold-400);
+  animation: splashLoader 3.6s ease-out 0.2s forwards;
+  z-index: 20;
+}
+
+@keyframes splashLoader {
+  0% { width: 0%; }
+  40% { width: 45%; }
+  75% { width: 85%; }
+  100% { width: 100%; }
+}
+
+/* Skip Button */
+.splash-skip-btn {
+  position: absolute;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 30;
+  background: rgba(12, 22, 47, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all var(--transition-fast);
+  opacity: 0;
+  animation: fadeIn 0.6s ease 1s forwards;
+}
+
+.splash-skip-btn:hover {
+  color: var(--gold-300);
+  border-color: var(--border-gold);
+  background: rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .splash-content {
+    margin-top: 180px;
+  }
+  .splash-aura {
+    width: 320px;
+    height: 320px;
+  }
+  .splash-skip-btn {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+}
